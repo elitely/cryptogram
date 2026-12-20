@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cryptogram Puzzle Generator</title>
+<title>Cryptogram Puzzle Generator V16</title>
 <style>
 :root{--bg:#eef3f8;--panel:#fff;--ink:#172033;--muted:#667085;--line:#d7dee8;--accent:#315efb;--accent2:#2447c8;--shadow:0 10px 30px rgba(19,33,68,.08)}
 *{box-sizing:border-box} body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink)}
@@ -14,29 +14,67 @@ main{display:grid;grid-template-columns:390px minmax(0,1fr);gap:18px;padding:18p
 input,textarea,select,button{font:inherit}textarea,input[type=text],input[type=number],select{width:100%;border:1px solid #cbd5e1;border-radius:9px;padding:10px 11px;background:#fff;color:var(--ink);outline:none}textarea:focus,input:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(49,94,251,.12)}textarea{min-height:112px;resize:vertical;line-height:1.45}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.checkrow{display:flex;align-items:center;gap:8px;margin:9px 0;font-size:13px}.checkrow input{width:auto}.range-row{display:grid;grid-template-columns:1fr 64px;gap:8px;align-items:center}.range-row input[type=range]{width:100%}
 .btnrow{display:flex;flex-wrap:wrap;gap:8px}.btn{border:0;border-radius:9px;padding:10px 13px;font-weight:700;cursor:pointer;background:#edf1f7;color:#24324a}.btn.primary{background:var(--accent);color:#fff}.btn.primary:hover{background:var(--accent2)}.btn.success{background:#dcfce7;color:#166534}.btn.danger{background:#fee2e2;color:#991b1b}.btn:disabled{opacity:.45;cursor:not-allowed}
 .toolbar{padding:12px 14px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.tabs{display:flex;gap:6px}.tab{border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 11px;cursor:pointer;font-weight:700;font-size:13px}.tab.active{background:#101828;color:#fff;border-color:#101828}.page-nav{display:flex;align-items:center;gap:8px}.status{font-size:12px;color:var(--muted)}
-.preview-wrap{flex:1;overflow:auto;padding:20px;background:#dfe6ef}.pages{display:flex;flex-direction:column;gap:24px;align-items:center}.print-page{background:#fff;box-shadow:0 5px 22px rgba(15,23,42,.18);position:relative;overflow:hidden;flex:none}.print-page.kdp{width:690px;height:900px}.print-page.letter{width:680px;height:880px}.print-page.sixnine{width:600px;height:900px}.print-page.a4{width:707px;height:1000px}
-.page-inner{position:absolute;inset:0;padding:34px 38px 30px}.page-content{height:100%;min-height:0;overflow:hidden}.page-no{position:absolute;right:18px;bottom:9px;color:#94a3b8;font-size:9px}
-.puzzle-block{break-inside:avoid;page-break-inside:avoid;padding:9px 2px 13px;border-bottom:1px dotted #aab3c2}.puzzle-block:last-child{border-bottom:0}.puzzle-meta{display:flex;justify-content:space-between;gap:12px;align-items:baseline;margin-bottom:7px}.puzzle-id{font-family:Georgia,serif;font-size:17px;font-weight:800;line-height:1}.puzzle-category{font-size:9px;letter-spacing:.8px;color:#64748b;text-transform:uppercase}.cryptogram{text-align:left;font-family:"Courier New",monospace;font-weight:700;line-height:1.86;word-spacing:.12em}.word{display:inline-block;white-space:nowrap;margin:0 .18em .42em 0}.letter-cell{display:inline-flex;flex-direction:column;align-items:center;justify-content:flex-end;width:1.13em;vertical-align:bottom;padding-top:.18em}.cipher-char{font-size:1em;line-height:1}.answer-line{width:.96em;height:.92em;border-bottom:1.2px solid #9aa3af;margin-bottom:4px}.cryptogram input.answer-input{display:block;width:.96em;height:.92em;min-width:0;margin:0 0 4px;padding:0 0 1px;border:0;border-bottom:1.2px solid #9aa3af;border-radius:2px;background:transparent;color:#111827;font-family:inherit;font-size:.72em;font-weight:700;line-height:1;text-align:center;text-transform:uppercase;caret-color:#315efb;cursor:text;outline:0;box-shadow:none;appearance:none;-webkit-appearance:none;transition:background .12s,border-color .12s,box-shadow .12s}.cryptogram input.answer-input:hover{background:#eef2ff;border-color:#64748b}.cryptogram input.answer-input:focus{background:#e0e7ff;border-color:#315efb;box-shadow:0 0 0 2px rgba(49,94,251,.22)}.plain-char{font-size:.72em;line-height:1;color:#111827;height:.92em;display:flex;align-items:flex-end;justify-content:center;padding-bottom:1px;margin-bottom:4px}.punct{display:inline-block;width:.55em;text-align:center}.author{font:italic 10px Georgia,serif;text-align:right;margin-top:3px}.hintline{font-size:9px;color:#64748b;margin-top:3px}.mapping{margin-top:6px}.alphabet{display:grid;grid-template-columns:repeat(13,1fr);gap:2px;font:8px "Courier New",monospace;text-align:center}.alpha-cell{border:1px solid #cbd5e1;border-radius:2px;padding:2px 0}.page-helper{margin-top:8px;padding-top:7px;border-top:1px solid #cbd5e1}.page-helper-title{text-align:center;font-size:8px;letter-spacing:1px;margin-bottom:4px;color:#475569}.oversize-note{font-size:9px;color:#b45309;text-align:center;margin-top:4px}.solve-tip{padding:7px 14px;border-bottom:1px solid var(--line);background:#f8fafc;color:#475569;font-size:11px}.solve-tip strong{color:#1e293b}
+.preview-wrap{flex:1;overflow:auto;padding:20px;background:#dfe6ef}.pages{display:flex;flex-direction:column;gap:24px;align-items:center}.print-page{background:#fff;box-shadow:0 5px 22px rgba(15,23,42,.18);position:relative;overflow:hidden;flex:none}
+.page-inner{position:absolute;inset:0;display:flex;flex-direction:column}.page-content{flex:1;min-height:0;overflow:hidden}.page-no{flex:none;text-align:right;padding-top:4px;color:#64748b;font:9px/1.2 Arial,sans-serif}.layout-error{color:#9f1239;font-weight:700}
+.puzzle-block{break-inside:avoid;page-break-inside:avoid;padding:9px 2px 13px;border-bottom:1px dotted #aab3c2}.puzzle-block:last-child{border-bottom:0}.puzzle-meta{display:flex;justify-content:space-between;gap:12px;align-items:baseline;margin-bottom:7px}.puzzle-id{font-family:Georgia,serif;font-size:17px;font-weight:800;line-height:1}.puzzle-category{font-size:9px;letter-spacing:.8px;color:#64748b;text-transform:uppercase}.cryptogram{text-align:left;font-family:"Courier New",monospace;font-weight:700;line-height:1.86;word-spacing:.12em}.word{display:inline-block;max-width:100%;margin:0 .18em .42em 0}.letter-cell{display:inline-flex;flex-direction:column;align-items:center;justify-content:flex-end;width:1.13em;vertical-align:bottom;padding-top:.18em}.cipher-char{font-size:1em;line-height:1}.answer-line{width:.96em;height:.92em;border-bottom:1.2px solid #9aa3af;margin-bottom:4px}.cryptogram input.answer-input{display:block;width:.96em;height:.92em;min-width:0;margin:0 0 4px;padding:0 0 1px;border:0;border-bottom:1.2px solid #9aa3af;border-radius:2px;background:transparent;color:#111827;font-family:inherit;font-size:.72em;font-weight:700;line-height:1;text-align:center;text-transform:uppercase;caret-color:#315efb;cursor:text;outline:0;box-shadow:none;appearance:none;-webkit-appearance:none;transition:background .12s,border-color .12s,box-shadow .12s}.cryptogram input.answer-input:hover{background:#eef2ff;border-color:#64748b}.cryptogram input.answer-input:focus{background:#e0e7ff;border-color:#315efb;box-shadow:0 0 0 2px rgba(49,94,251,.22)}.plain-char{font-size:.72em;line-height:1;color:#111827;height:.92em;display:flex;align-items:flex-end;justify-content:center;padding-bottom:1px;margin-bottom:4px}.punct{display:inline-block;width:.55em;text-align:center}.author{font:italic 10px Georgia,serif;text-align:right;margin-top:3px}.hintline{font-size:9px;color:#64748b;margin-top:3px}.mapping{margin-top:6px}.alphabet{display:grid;grid-template-columns:repeat(13,1fr);gap:2px;font:8px "Courier New",monospace;text-align:center}.alpha-cell{border:1px solid #cbd5e1;border-radius:2px;padding:2px 0}.page-helper{margin-top:8px;padding-top:7px;border-top:1px solid #cbd5e1}.page-helper-title{text-align:center;font-size:8px;letter-spacing:1px;margin-bottom:4px;color:#475569}.oversize-note{font-size:9px;color:#b45309;text-align:center;margin-top:4px}.solve-tip{padding:7px 14px;border-bottom:1px solid var(--line);background:#f8fafc;color:#475569;font-size:11px}.solve-tip strong{color:#1e293b}
 .batch-list{display:none;padding:14px;overflow:auto;flex:1}.batch-table{width:100%;border-collapse:collapse;font-size:13px}.batch-table th,.batch-table td{border-bottom:1px solid var(--line);padding:9px;text-align:left}.batch-table th{background:#f8fafc;position:sticky;top:0}.pill{display:inline-block;padding:3px 7px;border-radius:999px;background:#eef2ff;color:#3730a3;font-size:11px}.empty{text-align:center;color:#64748b;padding:80px 20px}.toast{position:fixed;right:20px;bottom:20px;background:#101828;color:#fff;border-radius:9px;padding:11px 14px;box-shadow:0 8px 24px rgba(0,0,0,.22);display:none;z-index:1000;font-size:13px}
 .measure-zone{position:fixed;left:-10000px;top:0;visibility:hidden;pointer-events:none}.hidden{display:none!important}.file-input{width:100%;border:1px dashed #94a3b8;border-radius:9px;padding:9px;background:#f8fafc;font-size:12px}.font-status{font-size:11px;color:#475569;margin-top:6px;overflow-wrap:anywhere}.settings-box{background:#f8fafc;border:1px solid #d7dee8;border-radius:10px;padding:11px}.settings-state{font-size:11px;color:#475569;margin-top:8px;line-height:1.45}
 @media(max-width:1000px){header{padding:13px 16px}header h1{font-size:19px}header p{font-size:12px}main{display:flex;flex-direction:column;padding:10px;gap:12px}.workspace{order:1;overflow:visible}.sidebar{order:2;overflow:visible}.print-page{transform-origin:top center}.preview-wrap{padding:10px 6px;min-height:280px}.toolbar{padding:9px}.tabs{flex:1}.tab{flex:1;padding:9px 6px}.solve-tip{padding:8px 10px;line-height:1.45}}
 @media(max-width:560px){header p,.badge{display:none}.toolbar{align-items:stretch}.tabs{width:100%}.page-nav{width:100%;justify-content:center}.preview-wrap{padding:8px 2px}.sidebar{padding:12px}.cryptogram input.answer-input{caret-color:transparent;touch-action:manipulation}}
-@media print{@page{margin:0}body{background:#fff}.app>header,.sidebar,.toolbar,.solve-tip{display:none!important}main{display:block;padding:0}.workspace{border:0;box-shadow:none}.preview-wrap{padding:0;background:#fff;overflow:visible}.pages{display:block}.print-page{box-shadow:none;margin:0!important;page-break-after:always;break-after:page}.print-page:last-child{page-break-after:auto}.batch-list{display:none!important}.answer-input{color:transparent!important;background:transparent!important;box-shadow:none!important}}
+@media print{@page{margin:0}body{background:#fff}.app>header,.sidebar,.toolbar,.solve-tip{display:none!important}main{display:block;padding:0}.workspace{border:0;box-shadow:none}.preview-wrap{padding:0;background:#fff;overflow:visible}.pages{display:block}.print-page{box-shadow:none;margin:0!important;transform:none!important;zoom:1.2;page-break-after:always;break-after:page}.print-page:last-child{page-break-after:auto}.batch-list{display:none!important}.answer-input{color:transparent!important;background:transparent!important;box-shadow:none!important}}
 </style>
+<style>
+.quick-nav{display:none}
+#importQuotesBtn,.import-tools .btn{font-size:13px}
+input[type=url],input[type=email],input[type=password]{width:100%;border:1px solid #cbd5e1;border-radius:9px;padding:10px 11px;background:white;color:var(--ink)}
+#importQuotesBtn:focus-visible,.btn:focus-visible,.tab:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+.conflict-box{border:1px solid #f59e0b;background:#fff7ed;padding:10px;border-radius:9px;margin-top:10px;font-size:13px}
+#quoteStatus,#cloudStatus,#workspaceStatus{overflow-wrap:anywhere}
+.sidebar,.workspace,.preview-wrap,.pages{min-width:0}
+#batchInput{min-height:150px}
+@media(max-width:1000px){
+.app{display:block}
+.quick-nav{position:sticky;top:0;z-index:20;display:flex;gap:6px;justify-content:center;padding:7px;background:#101828}
+.quick-nav .btn{flex:1;font-size:12px;padding:10px 5px;max-width:220px}
+.sidebar{order:1}.workspace{order:2;overflow:hidden}
+#quotePanel,#workspace,#dataPanel{scroll-margin-top:62px}
+.preview-wrap{overflow:auto}
+.pages{align-items:center}
+}
+@media(max-width:560px){
+input[type=text],input[type=url],input[type=email],input[type=password],input[type=number],textarea,select{font-size:16px}
+.cryptogram input.answer-input{font-size:.72em}
+.import-tools .btn{flex:1}
+#batchInput{min-height:130px}
+.batch-table th,.batch-table td{padding:6px;font-size:11px}
+}
+@media print{.quick-nav{display:none!important}.print-page{zoom:1.2!important}}
+</style>
+<style id="printPaper"></style>
 </head>
 <body>
 <div class="app">
-<header><div><h1>Cryptogram Puzzle Generator</h1><p>Created by Mamunur Rashid.</p></div><div class="badge">Offline • Single-file app</div></header>
+<header><div><h1>Cryptogram Puzzle Generator V16.0</h1><p>Created by Mamunur Rashid.</p></div><div class="badge" id="connectionBadge">Local storage</div></header>
+<nav class="quick-nav" aria-label="Quick navigation"><button class="btn" id="jumpQuotes">Quotes &amp; settings</button><button class="btn" id="jumpPreview">Preview</button><button class="btn" id="jumpSync">Data &amp; sync</button></nav>
 <main>
-<aside class="sidebar">
+<aside class="sidebar" id="quotePanel">
 <div class="section"><h2>1. Batch Generator</h2>
 <label class="label">One puzzle per line</label><textarea id="batchInput" placeholder="Quote | Author | Category | Hint"></textarea>
-<div class="hint">Format: quotation | author | category | hint. Only the quotation is required.</div>
+<div class="hint">Format: quotation | author | category | hint. Only the quotation is required. Import TXT or CSV files to populate this list.</div>
+<div class="btnrow import-tools" style="margin-top:10px">
+  <button class="btn primary" id="loadQuotesBtn" type="button">Load TXT / CSV</button>
+  <button class="btn" id="shuffleQuotesBtn" type="button">Shuffle Quotes</button>
+  <button class="btn" id="saveQuoteListBtn" type="button">Export Quote List</button>
+</div>
+<label class="label" for="importMode">Import mode</label><select id="importMode"><option value="replace">Replace existing quote list</option><option value="append">Append to existing quote list</option></select>
+<input id="quoteFile" type="file" accept=".txt,.csv,.tsv,text/plain,text/csv,text/tab-separated-values" class="hidden">
+<div class="hint" id="quoteCount" role="status" aria-live="polite">0 quotes</div>
+<div class="hint" id="quoteStatus" role="status" aria-live="polite"></div>
 <div class="btnrow" style="margin-top:10px"><button class="btn success" id="batchBtn">Generate Batch</button><button class="btn danger" id="clearBatchBtn">Clear</button></div>
 </div>
 <div class="section"><h2>2. Puzzle Content</h2>
 <label class="label">Quotation or sentence</label><textarea id="quoteInput">THE SECRET OF GETTING AHEAD IS GETTING STARTED.</textarea>
-<div class="grid2"><div><label class="label">Author / source</label><input id="authorInput" type="text" value="MARK TWAIN"></div><div><label class="label">Category</label><input id="categoryInput" type="text" value="INSPIRATION"></div></div>
+<div class="grid2"><div><label class="label">Author / source</label><input id="authorInput" type="text" value="Mark Twain"></div><div><label class="label">Category</label><input id="categoryInput" type="text" value="INSPIRATION"></div></div>
 <label class="label">Optional hint</label><input id="hintInput" type="text" placeholder="Example: Famous author">
 </div>
 <div class="section"><h2>3. Cipher & Difficulty</h2>
@@ -47,9 +85,24 @@ input,textarea,select,button{font:inherit}textarea,input[type=text],input[type=n
 <div class="btnrow"><button class="btn primary" id="generateBtn">Generate Puzzle</button><button class="btn" id="newCipherBtn">New Cipher</button></div>
 </div>
 <div class="section"><h2>4. Automatic Page Layout</h2>
-<div class="grid2"><div><label class="label">Page size</label><select id="pageSize"><option value="kdp" selected>8.625 × 11.25 in</option><option value="letter">8.5 × 11 in</option><option value="sixnine">6 × 9 in</option><option value="a4">A4</option></select></div><div><label class="label">Layout</label><select id="layoutMode"><option value="auto" selected>Auto-fit puzzles</option><option value="single">One puzzle per page</option></select></div></div>
-<label class="label">Font type</label><select id="fontFamily"><option value="courier" selected>Courier New</option><option value="arial">Arial</option><option value="verdana">Verdana</option><option value="trebuchet">Trebuchet MS</option><option value="times">Times New Roman</option><option value="georgia">Georgia</option><option value="garamond">Garamond</option><option value="schoolbook">Century Schoolbook</option><option value="custom">Custom font from PC</option></select>
-<label class="label">Load a font from your PC</label><input class="file-input" id="customFontFile" type="file" accept=".ttf,.otf,.woff,.woff2,font/ttf,font/otf,font/woff,font/woff2"><div class="font-status" id="customFontStatus">No custom font loaded.</div>
+<div class="grid2"><div><label class="label">Page size</label><select id="pageSize"><option value="kdp" selected>8.625 × 11.25 in</option><option value="letter">8.5 × 11 in</option><option value="sixnine">6 × 9 in</option><option value="a4">A4</option><option value="custom">Custom size</option></select></div><div><label class="label">Layout</label><select id="layoutMode"><option value="auto" selected>Auto-fit puzzles</option><option value="single">One puzzle per page</option></select></div></div>
+<div id="customPageFields" class="grid2 hidden">
+  <div><label class="label" for="pageWidth">Width (in)</label><input id="pageWidth" type="number" min="2" max="24" step="any" value="8.625"></div>
+  <div><label class="label" for="pageHeight">Height (in)</label><input id="pageHeight" type="number" min="2" max="24" step="any" value="11.25"></div>
+</div>
+<div class="grid2">
+  <div><label class="label" for="marginTop">Top margin (in)</label><input id="marginTop" type="number" min="0" step="any" value="0.425"></div>
+  <div><label class="label" for="marginBottom">Bottom margin (in)</label><input id="marginBottom" type="number" min="0" step="any" value="0.375"></div>
+  <div><label class="label" for="marginLeft">Left margin (in)</label><input id="marginLeft" type="number" min="0" step="any" value="0.475"></div>
+  <div><label class="label" for="marginRight">Right margin (in)</label><input id="marginRight" type="number" min="0" step="any" value="0.475"></div>
+</div>
+<div class="hint" id="pageLayoutStatus" role="status"></div>
+<label class="label" for="fontFamily">Font type</label><select id="fontFamily"><option value="courier" selected>Courier New</option><option value="arial">Arial</option><option value="verdana">Verdana</option><option value="trebuchet">Trebuchet MS</option><option value="times">Times New Roman</option><option value="georgia">Georgia</option><option value="garamond">Garamond</option><option value="schoolbook">Century Schoolbook</option><option value="custom">Custom font from PC</option></select>
+<label class="label" for="installedFonts">Installed PC fonts</label>
+<button class="btn" id="connectFontsBtn" type="button">Allow Access to PC Fonts</button>
+<select id="installedFonts" class="hidden" disabled><option value="">Choose an installed font</option></select>
+<div class="font-status" id="installedFontsStatus" role="status"></div>
+<label class="label" for="customFontFile">Browse for a font file</label><input class="file-input" id="customFontFile" type="file" accept=".ttf,.otf,.woff,.woff2,font/ttf,font/otf,font/woff,font/woff2"><div class="font-status" id="customFontStatus" role="status">No custom font loaded.</div>
 <div class="grid2"><div><label class="label">Font size</label><input id="fontSize" type="number" min="12" max="30" value="17"></div><div><label class="label">Puzzle gap</label><input id="puzzleGap" type="number" min="2" max="30" value="8"></div></div>
 <div class="hint">Changing or loading a font automatically remeasures every puzzle and rebuilds the pages, so complete puzzles remain together.</div>
 <label class="label">Alphabet helper</label><select id="helperMode"><option value="none">Do not show</option><option value="page" selected>Once per page</option><option value="puzzle">Under every puzzle</option></select>
@@ -57,10 +110,56 @@ input,textarea,select,button{font:inherit}textarea,input[type=text],input[type=n
 <div class="checkrow"><input id="showCategory" type="checkbox"><label for="showCategory">Show puzzle categories</label></div>
 <div class="hint">In Auto-fit mode, every puzzle is measured. A puzzle is kept intact and the next one moves to a new page when the remaining space is insufficient.</div>
 </div>
-<div class="section"><h2>5. Export</h2><div class="btnrow"><button class="btn primary" id="printBtn">Print / Save PDF</button><button class="btn" id="pngBtn">Current Page PNG</button><button class="btn" id="txtBtn">Export TXT</button><button class="btn" id="jsonBtn">Export JSON</button></div><div class="hint">Print/PDF exports all automatically generated pages. PNG exports the currently displayed page.</div></div>
+<div class="section">
+  <h2>5. Export</h2>
+  <label class="label" for="pngDpi">PNG resolution (DPI)</label>
+  <select id="pngDpi"><option value="150">150 DPI</option><option value="300" selected>300 DPI</option><option value="600">600 DPI</option></select>
+  <div class="hint" id="pngDimensions"></div>
+  <div class="btnrow" style="margin-top:10px">
+    <button class="btn primary" id="allPngBtn">All Pages PNG (ZIP)</button>
+    <button class="btn" id="pngBtn">Current Page PNG</button>
+    <button class="btn" id="quotesBtn">Quotes Only TXT</button>
+    <button class="btn" id="printBtn">Print / Save PDF</button>
+    <button class="btn" id="txtBtn">Puzzle Data TXT</button>
+    <button class="btn" id="jsonBtn">Export JSON</button>
+  </div>
+  <div class="hint" id="exportStatus" role="status" aria-live="polite"></div>
+</div>
 <div class="section"><h2>6. Saved Settings</h2><div class="settings-box"><div class="btnrow"><button class="btn primary" id="saveSettingsBtn">Save Current Settings</button><button class="btn" id="loadSettingsBtn">Load Saved Settings</button><button class="btn" id="exportSettingsBtn">Export Settings</button><button class="btn" id="importSettingsBtn">Import Settings</button><button class="btn danger" id="clearSettingsBtn">Delete Saved Settings</button></div><input id="importSettingsFile" type="file" accept=".json,application/json" class="hidden"><div class="checkrow"><input id="autoSaveSettings" type="checkbox" checked><label for="autoSaveSettings">Automatically save changes</label></div><div class="settings-state" id="settingsStatus">Saved settings are loaded automatically when the application starts.</div><div class="hint">Export creates a portable JSON backup. It also includes the custom font file when one is stored, so the same setup can be imported on another computer.</div></div></div>
+<div class="section" id="dataPanel">
+  <h2>7. Workspace &amp; device sync</h2>
+  <div class="settings-box">
+    <strong style="font-size:13px">Local workspace</strong>
+    <p class="hint">Quotes, generated puzzles and solving progress are saved in this browser automatically. Export a JSON backup to move or protect your data.</p>
+    <div class="btnrow">
+      <button class="btn" id="workspaceBackupBtn">Backup Workspace</button>
+      <button class="btn" id="workspaceRestoreBtn">Restore Workspace</button>
+    </div>
+    <input id="workspaceFile" type="file" accept=".json,application/json" class="hidden">
+    <div class="settings-state" id="workspaceStatus" role="status"></div>
+  </div>
+  <div class="settings-box" style="margin-top:10px">
+    <strong style="font-size:13px">Supabase synchronization</strong>
+    <p class="hint">Sign in to the same Supabase project and user account on both devices. Cloud sync checks for changes every 12 seconds while this page is open.</p>
+    <div id="cloudFields">
+      <label class="label" for="cloudUrl">Project URL</label><input id="cloudUrl" type="url" placeholder="https://your-project.supabase.co" autocomplete="off" spellcheck="false">
+      <label class="label" for="cloudKey">Publishable / anon key</label><input id="cloudKey" type="text" placeholder="sb_publishable_…" autocomplete="off" spellcheck="false">
+      <label class="label" for="cloudEmail">Account email</label><input id="cloudEmail" type="email" placeholder="you@example.com" autocomplete="username">
+      <label class="label" for="cloudPassword">Account password</label><input id="cloudPassword" type="password" autocomplete="current-password">
+      <div class="hint">Never use a service-role or secret key. Create your account and run the included SQL setup in Supabase first.</div>
+    </div>
+    <div class="btnrow" style="margin-top:10px"><button class="btn primary" id="cloudSignIn">Connect &amp; Sign In</button><button class="btn" id="cloudSyncNow" disabled>Sync Now</button><button class="btn" id="cloudSignOut" disabled>Disconnect</button></div>
+    <div class="settings-state" id="cloudStatus" role="status" aria-live="polite">Not connected. Local-only mode.</div>
+    <div id="cloudConflict" class="conflict-box hidden">
+      <strong>Two different workspace copies</strong>
+      <p class="hint">Automatic sync has paused. Back up the local workspace if needed, then choose which copy to keep. This replaces the other copy.</p>
+      <div class="btnrow"><button class="btn" id="cloudUseRemote">Use Cloud Copy</button><button class="btn danger" id="cloudUseLocal">Keep This Device</button></div>
+    </div>
+    <p class="hint">The quote list, current puzzle, generated puzzles, guesses and layout settings sync together. Font files stay on each device. Passwords are not stored; the sign-in session lasts for the current browser tab.</p>
+  </div>
+</div>
 </aside>
-<section class="workspace">
+<section class="workspace" id="workspace">
 <div class="toolbar"><div class="tabs"><button class="tab active" data-tab="puzzle">Puzzle Pages</button><button class="tab" data-tab="solution">Solution Pages</button><button class="tab" data-tab="batch">Batch List</button></div><div class="page-nav"><button class="btn" id="prevBtn">◀</button><span class="status" id="pageStatus">Page 1 of 1</span><button class="btn" id="nextBtn">▶</button></div></div>
 <div class="solve-tip" id="solveTip"><strong>Keyboard solving:</strong> Tap or click a blank and type A–Z. The next blank is selected automatically; Backspace or Delete clears a letter.</div>
 <div class="preview-wrap" id="previewWrap"><div class="pages" id="pages"></div></div>
@@ -71,91 +170,1035 @@ input,textarea,select,button{font:inherit}textarea,input[type=text],input[type=n
 <div class="measure-zone" id="measureZone"></div><div class="toast" id="toast"></div>
 <script>
 'use strict';
-const $=id=>document.getElementById(id); const state={items:[],tab:'puzzle',pageIndex:0,pages:[],customFontName:'',customFontObjectUrl:''};
-const SETTINGS_KEY='cryptogramGeneratorSettingsV2', FONT_DB='CryptogramGeneratorDB', FONT_STORE='assets', FONT_KEY='customFont';
+const $=id=>document.getElementById(id); const state={items:[],tab:'puzzle',pageIndex:0,pages:[],customFontFace:null,customFontRecord:null};
+const SETTINGS_KEY='cryptogramGeneratorSettingsV2', FONT_DB='CryptogramGeneratorDB', FONT_STORE='assets', FONT_KEY='customFont', FONT_FALLBACK_KEY='cryptogramCustomFontBackup';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function toast(msg){const t=$('toast');t.textContent=msg;t.style.display='block';clearTimeout(t._timer);t._timer=setTimeout(()=>t.style.display='none',2200)}
 function normalizeText(s){s=String(s||'').replace(/\s+/g,' ').trim();return $('uppercase').checked?s.toUpperCase():s}
 const FONT_STACKS={courier:'"Courier New", Courier, monospace',arial:'Arial, Helvetica, sans-serif',verdana:'Verdana, Geneva, sans-serif',trebuchet:'"Trebuchet MS", Arial, sans-serif',times:'"Times New Roman", Times, serif',georgia:'Georgia, "Times New Roman", serif',garamond:'Garamond, Georgia, serif',schoolbook:'"Century Schoolbook", Georgia, serif'};
-function selectedFontStack(){if($('fontFamily').value==='custom'&&state.customFontName)return `"${state.customFontName}", sans-serif`;return FONT_STACKS[$('fontFamily').value]||FONT_STACKS.courier}
+function selectedFontStack(){if($('fontFamily').value==='custom'&&state.customFontFace)return `"${state.customFontFace.family}", sans-serif`;return FONT_STACKS[$('fontFamily').value]||FONT_STACKS.courier}
 function openFontDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(FONT_DB,1);req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains(FONT_STORE))req.result.createObjectStore(FONT_STORE)};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
 async function dbPutFont(record){const db=await openFontDB();return new Promise((resolve,reject)=>{const tx=db.transaction(FONT_STORE,'readwrite');tx.objectStore(FONT_STORE).put(record,FONT_KEY);tx.oncomplete=()=>{db.close();resolve()};tx.onerror=()=>reject(tx.error)})}
 async function dbGetFont(){const db=await openFontDB();return new Promise((resolve,reject)=>{const tx=db.transaction(FONT_STORE,'readonly');const req=tx.objectStore(FONT_STORE).get(FONT_KEY);req.onsuccess=()=>{db.close();resolve(req.result)};req.onerror=()=>reject(req.error)})}
 async function dbDeleteFont(){const db=await openFontDB();return new Promise((resolve,reject)=>{const tx=db.transaction(FONT_STORE,'readwrite');tx.objectStore(FONT_STORE).delete(FONT_KEY);tx.oncomplete=()=>{db.close();resolve()};tx.onerror=()=>reject(tx.error)})}
-async function activateCustomFont(record,persist=false){if(!record||!record.data)return false;try{if(state.customFontObjectUrl)URL.revokeObjectURL(state.customFontObjectUrl);const blob=record.data instanceof Blob?record.data:new Blob([record.data],{type:record.type||'font/ttf'});state.customFontObjectUrl=URL.createObjectURL(blob);const safeName='CryptogramCustomFont';const face=new FontFace(safeName,`url(${state.customFontObjectUrl})`);await face.load();document.fonts.add(face);state.customFontName=safeName;$('customFontStatus').textContent=`Loaded: ${record.name||'Custom font'}`;if(persist)await dbPutFont({name:record.name||'Custom font',type:blob.type,data:blob});return true}catch(err){console.error(err);$('customFontStatus').textContent='The selected font could not be loaded.';toast('Could not load that font file.');return false}}
-async function handleCustomFontFile(e){const file=e.target.files&&e.target.files[0];if(!file)return;const ok=await activateCustomFont({name:file.name,type:file.type,data:file},true);if(ok){$('fontFamily').value='custom';state.pageIndex=0;render();saveSettings(true);toast('Custom font loaded and stored.')}}
+async function storeFont(record, bytes) {
+  try {
+    // A standalone byte buffer also works when browser storage cannot retain a file-backed Blob.
+    await dbPutFont({...record, data: bytes});
+  } catch (error) {
+    const dataURL = await blobToDataURL(record.data);
+    localStorage.setItem(FONT_FALLBACK_KEY, JSON.stringify({name: record.name, type: record.type, dataURL}));
+    return;
+  }
+  try {
+    localStorage.removeItem(FONT_FALLBACK_KEY);
+  } catch (_) {}
+}
+
+async function readSavedFont() {
+  try {
+    const raw = localStorage.getItem(FONT_FALLBACK_KEY);
+    if (raw) {
+      const record = JSON.parse(raw);
+      return {...record, data: dataURLToBlob(record.dataURL)};
+    }
+  } catch (_) {}
+  return dbGetFont().catch(() => null);
+}
+
+async function restoreSavedFont() {
+  if (!state.customFontFace) {
+    const record = await readSavedFont();
+    if (record) await activateCustomFont(record);
+  }
+  if ($('fontFamily').value === 'custom' && !state.customFontFace) {
+    $('customFontStatus').textContent = 'Custom font unavailable on this device; Courier New is used until you load the font file.';
+  }
+}
+
+async function activateCustomFont(record, persist = false) {
+  if (!record?.data) return false;
+  try {
+    const data = record.data instanceof Blob ? record.data : new Blob([record.data], {type: record.type || 'font/ttf'});
+    const bytes = await data.arrayBuffer();
+    const face = await new FontFace('CryptogramCustomFont', bytes).load();
+    if (state.customFontFace) document.fonts.delete(state.customFontFace);
+    document.fonts.add(face);
+    state.customFontFace = face;
+    state.customFontRecord = {name: record.name || 'Custom font', type: data.type, data};
+    $('customFontStatus').textContent = `Loaded: ${state.customFontRecord.name}`;
+    if (persist) {
+      try {
+        await storeFont(state.customFontRecord, bytes);
+      } catch (error) {
+        console.error(error);
+        $('customFontStatus').textContent += ' (browser storage is unavailable, so the font could not be remembered)';
+      }
+    }
+    return true;
+  } catch (error) {
+    console.error(error);
+    $('customFontStatus').textContent = state.customFontRecord
+      ? `Could not load the selected file. Still using ${state.customFontRecord.name}.`
+      : 'Could not load the selected font file.';
+    return false;
+  }
+}
+async function handleCustomFontFile(event) {
+  const input = event.target;
+  const file = input.files[0];
+  if (!file) return;
+  input.disabled = true;
+  installedFontMenu.disabled = true;
+  try {
+    if (await activateCustomFont({name: file.name, type: file.type, data: file}, true)) {
+      $('fontFamily').value = 'custom';
+      state.pageIndex = 0;
+      render();
+      autoSaveMaybe();
+    }
+  } finally {
+    input.value = '';
+    input.disabled = false;
+    installedFontMenu.disabled = installedFontFaces.size === 0;
+  }
+}
+const installedFontFaces = new Map();
+const installedFontButton = $('connectFontsBtn');
+const installedFontMenu = $('installedFonts');
+const installedFontStatus = $('installedFontsStatus');
+const canListInstalledFonts = typeof window.queryLocalFonts === 'function';
+
+async function listInstalledFonts() {
+  if (installedFontButton.disabled) return;
+  installedFontButton.disabled = true;
+  try {
+    const fonts = await window.queryLocalFonts();
+    installedFontFaces.clear();
+    installedFontMenu.replaceChildren(new Option('Choose an installed font', ''));
+    for (const font of fonts.sort((a, b) => a.fullName.localeCompare(b.fullName))) {
+      if (installedFontFaces.has(font.postscriptName)) continue;
+      installedFontFaces.set(font.postscriptName, font);
+      installedFontMenu.add(new Option(font.fullName, font.postscriptName));
+    }
+    const hasFonts = installedFontFaces.size > 0;
+    installedFontMenu.classList.toggle('hidden', !hasFonts);
+    installedFontMenu.disabled = !hasFonts || $('customFontFile').disabled;
+    installedFontButton.classList.toggle('hidden', hasFonts);
+    installedFontStatus.textContent = hasFonts ? '' : 'The browser found no installed fonts. Browse for a font file below.';
+  } catch (error) {
+    installedFontStatus.textContent = error.name === 'NotAllowedError'
+      ? 'Allow local font access in your browser settings, or browse for a font file below.'
+      : 'Automatic font access is unavailable here. Use the access button or browse for a font file below.';
+  } finally {
+    installedFontButton.disabled = false;
+  }
+}
+
+async function restoreInstalledFontList() {
+  installedFontButton.classList.toggle('hidden', !canListInstalledFonts);
+  if (!canListInstalledFonts) {
+    installedFontStatus.textContent = 'This browser uses the font file picker below.';
+    return;
+  }
+  const permission = await navigator.permissions?.query({name: 'local-fonts'}).catch(() => null);
+  if (permission?.state === 'granted') await listInstalledFonts();
+  else installedFontStatus.textContent = 'Grant access once to list the fonts installed on this PC.';
+}
+
+async function useInstalledFont() {
+  const font = installedFontFaces.get(installedFontMenu.value);
+  if (!font || $('customFontFile').disabled) return;
+  installedFontMenu.disabled = true;
+  $('customFontFile').disabled = true;
+  try {
+    const data = await font.blob();
+    if (await activateCustomFont({name: font.fullName, type: data.type, data}, true)) {
+      $('fontFamily').value = 'custom';
+      state.pageIndex = 0;
+      render();
+      autoSaveMaybe();
+    }
+  } catch (error) {
+    console.error(error);
+    installedFontStatus.textContent = 'The browser could not read that font. Browse for its font file below.';
+  } finally {
+    installedFontMenu.value = '';
+    installedFontMenu.disabled = false;
+    $('customFontFile').disabled = false;
+  }
+}
+
 function shuffled(arr){const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function makeCipher(avoidSelf=true){const alphabet='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');let mapped,tries=0;do{mapped=shuffled(alphabet);tries++}while(avoidSelf&&mapped.some((x,i)=>x===alphabet[i])&&tries<1000);if(avoidSelf){for(let i=0;i<26;i++){if(mapped[i]===alphabet[i]){let j=(i+1)%26;if(mapped[j]===alphabet[i])j=(i+2)%26;[mapped[i],mapped[j]]=[mapped[j],mapped[i]]}}}const enc={},dec={};alphabet.forEach((c,i)=>{enc[c]=mapped[i];dec[mapped[i]]=c});return{enc,dec}}
 function selectReveals(quote,count){const letters=[...new Set((quote.toUpperCase().match(/[A-Z]/g)||[]))];return new Set(shuffled(letters).slice(0,Math.min(count,letters.length)))}
 function encrypt(text,enc){return text.replace(/[A-Z]/gi,c=>enc[c.toUpperCase()]||c)}
 function buildItem(data,cipher){return{...data,cipher:cipher||makeCipher($('avoidSelf').checked),revealed:[...selectReveals(data.quote,Number($('revealCount').value)||0)],guesses:{},created:new Date().toISOString()}}
-function currentInput(){return{quote:normalizeText($('quoteInput').value),author:normalizeText($('authorInput').value),category:normalizeText($('categoryInput').value),hint:$('hintInput').value.trim(),number:Number($('puzzleNumber').value)||1}}
+function currentInput(){return{quote:normalizeText($('quoteInput').value),sourceQuote:$('quoteInput').value.trim(),author:normalizeText($('authorInput').value),sourceAuthor:$('authorInput').value.trim(),category:normalizeText($('categoryInput').value),hint:$('hintInput').value.trim(),number:Math.max(1,Math.floor(Number($('puzzleNumber').value)||1))}}
 function showMobilePreview(){if(window.matchMedia&&window.matchMedia('(max-width:1000px)').matches)setTimeout(()=>$('workspace').scrollIntoView({block:'start',behavior:'smooth'}),40)}
-function generateSingle(){const d=currentInput();if(!d.quote)return toast('Enter a quotation first.');state.items=[buildItem(d)];state.pageIndex=0;activateTab('puzzle');showMobilePreview();toast('Puzzle generated.')}
-function generateBatch(){const lines=$('batchInput').value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);if(!lines.length)return toast('Add one or more batch lines first.');const start=Number($('puzzleNumber').value)||1;state.items=lines.map((line,i)=>{const p=line.split('|').map(x=>x.trim());return buildItem({quote:normalizeText(p[0]),author:normalizeText(p[1]),category:normalizeText(p[2]),hint:p[3]||'',number:start+i})}).filter(x=>x.quote);state.pageIndex=0;activateTab('puzzle');showMobilePreview();toast(`${state.items.length} puzzles generated.`)}
+function generateSingle(){const d=currentInput();if(!d.quote)return toast('Enter a quotation first.');state.items=[buildItem(d)];state.pageIndex=0;activateTab('puzzle');if(workspaceReady)showMobilePreview();workspaceChanged();toast('Puzzle generated.')}
+function generateBatch(){
+  let rows;
+  try { rows=parseBatchText($('batchInput').value); } catch(e){return toast(e.message)}
+  if(!rows.length)return toast('Add one or more batch lines first.');
+  const start=Math.max(1,Math.floor(Number($('puzzleNumber').value)||1));
+  state.items=rows.map((p,i)=>buildItem({quote:normalizeText(p[0]),sourceQuote:p[0],author:normalizeText(p[1]),sourceAuthor:p[1]||'',category:normalizeText(p[2]),hint:p[3]||'',number:start+i}));
+  state.pageIndex=0;activateTab('puzzle');showMobilePreview();workspaceChanged();toast(`${state.items.length} puzzles generated.`)
+}
 function renderWord(word,item,solution){let html='<span class="word">';for(const ch of word){if(/[A-Z]/i.test(ch)){const plain=ch.toUpperCase(),cipher=item.cipher.enc[plain],shown=solution||item.revealed.includes(plain),guess=!shown&&item.guesses?item.guesses[cipher]||'':'';const top=shown?`<span class="plain-char">${plain}</span>`:`<input class="answer-line answer-input" type="text" inputmode="text" maxlength="1" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="next" aria-label="Guess for cipher letter ${cipher}" data-puzzle-number="${item.number}" data-cipher="${cipher}" value="${esc(guess)}">`;html+=`<span class="letter-cell">${top}<span class="cipher-char">${cipher}</span></span>`}else html+=`<span class="punct">${esc(ch)}</span>`}return html+'</span>'}
 function renderCryptogram(text,item,solution){return text.split(/(\s+)/).map(part=>/^\s+$/.test(part)?' ':renderWord(part,item,solution)).join('')}
 function helperHTML(item,solution,where='puzzle'){const alpha='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');const cells=alpha.map(c=>{const cipher=item.cipher.enc[c];let lower='_';if(solution||item.revealed.includes(c))lower=c;return `<div class="alpha-cell">${cipher}<br>${lower}</div>`}).join('');return `<div class="${where==='page'?'page-helper':'mapping'}"><div class="${where==='page'?'page-helper-title':'hidden'}">${solution?'CIPHER KEY':'ALPHABET HELPER'}</div><div class="alphabet">${cells}</div></div>`}
 function puzzleBlock(item,solution,fontSize){const author=(solution||$('showAuthorPuzzle').checked)&&item.author?`<div class="author">— ${esc(item.author)}</div>`:'';const category=$('showCategory').checked&&item.category?`<span class="puzzle-category">${esc(item.category)}</span>`:'';const hint=item.hint?`<div class="hintline">Hint: ${esc(item.hint)}</div>`:'';const helper=$('helperMode').value==='puzzle'?helperHTML(item,solution):'';const font=selectedFontStack().replace(/"/g,'&quot;');return `<section class="puzzle-block" style="padding-top:${Number($('puzzleGap').value)||8}px;padding-bottom:${Number($('puzzleGap').value)||8}px"><div class="puzzle-meta"><span class="puzzle-id">${item.number}.</span>${category}</div><div class="cryptogram" style="font-size:${fontSize}px;font-family:${font}">${renderCryptogram(item.quote,item,solution)}</div>${author}${hint}${helper}</section>`}
-function pageShell(solution,pageNo){return `<div class="print-page ${$('pageSize').value}" data-page="${pageNo}"><div class="page-inner"><div class="page-content"></div></div><div class="page-no">${pageNo}</div></div>`}
-function overflows(page){const inner=page.querySelector('.page-content');return inner.scrollHeight>inner.clientHeight+1}
-function makePage(solution,pageNo,container){const temp=document.createElement('div');temp.innerHTML=pageShell(solution,pageNo);const page=temp.firstElementChild;container.appendChild(page);return page}
-function paginate(solution){const zone=$('measureZone');zone.innerHTML='';const pages=[];if(!state.items.length)return pages;let page=makePage(solution,1,zone),content=page.querySelector('.page-content'),pageItems=[];const mode=$('layoutMode').value;for(const item of state.items){let font=Math.max(12,Number($('fontSize').value)||17);let block=document.createElement('div');block.innerHTML=puzzleBlock(item,solution,font);let node=block.firstElementChild;content.appendChild(node);if((mode==='single'&&pageItems.length>0)||overflows(page)){
- if(pageItems.length>0){content.removeChild(node);pages.push({html:page.outerHTML,items:[...pageItems]});page=makePage(solution,pages.length+1,zone);content=page.querySelector('.page-content');pageItems=[];content.appendChild(node)}
- while(overflows(page)&&font>12){font--;node.outerHTML=puzzleBlock(item,solution,font);node=content.lastElementChild}
- if(overflows(page)){node.insertAdjacentHTML('beforeend','<div class="oversize-note">This unusually long puzzle uses the minimum font size.</div>')}
- }
- pageItems.push(item.number);
- if(mode==='single'){pages.push({html:page.outerHTML,items:[...pageItems]});pageItems=[];if(item!==state.items[state.items.length-1]){page=makePage(solution,pages.length+1,zone);content=page.querySelector('.page-content')}}
- }
- if(pageItems.length){if($('helperMode').value==='page'){const first=state.items.find(x=>x.number===pageItems[0]);content.insertAdjacentHTML('beforeend',helperHTML(first,solution,'page'));if(overflows(page)){content.lastElementChild.remove()}}pages.push({html:page.outerHTML,items:[...pageItems]})}
- zone.innerHTML='';return pages}
-function renderPages(){const solution=state.tab==='solution';state.pages=paginate(solution);const host=$('pages');host.innerHTML=state.pages.map(p=>p.html).join('');const all=[...host.querySelectorAll('.print-page')];state.pageIndex=Math.max(0,Math.min(state.pageIndex,all.length-1));all.forEach((p,i)=>p.classList.toggle('hidden',i!==state.pageIndex));$('pageStatus').textContent=all.length?`Page ${state.pageIndex+1} of ${all.length}`:'No pages';$('prevBtn').disabled=state.pageIndex<=0;$('nextBtn').disabled=state.pageIndex>=all.length-1;$('solveTip').classList.toggle('hidden',solution);fitPreview()}
-function fitPreview(){const p=$('pages').querySelector('.print-page:not(.hidden)');if(!p)return;const wrap=$('previewWrap');const max=Math.max(0.45,Math.min(1,(wrap.clientWidth-36)/p.offsetWidth));p.style.transform=`scale(${max})`;p.style.marginBottom=`-${p.offsetHeight*(1-max)}px`}
+const PAGE_PRESETS = {kdp: [8.625, 11.25], letter: [8.5, 11], sixnine: [6, 9], a4: [210 / 25.4, 297 / 25.4]};
+const PAGE_SCALE = 80;
+const PAGE_FIELDS = ['pageSize', 'pageWidth', 'pageHeight', 'marginTop', 'marginRight', 'marginBottom', 'marginLeft', 'pngDpi'];
+
+function pageGeometry() {
+  const size = $('pageSize').value;
+  const custom = size === 'custom';
+  const [width, height] = custom
+    ? [$('pageWidth').valueAsNumber, $('pageHeight').valueAsNumber]
+    : PAGE_PRESETS[size] || PAGE_PRESETS.kdp;
+  const margins = PAGE_FIELDS.slice(3, 7).map(id => $(id).valueAsNumber);
+  const [top, right, bottom, left] = margins;
+  if (![width, height].every(value => Number.isFinite(value) && value >= 2 && value <= 24)) {
+    return {error: 'Enter a page width and height between 2 and 24 inches.'};
+  }
+  if (!margins.every(value => Number.isFinite(value) && value >= 0) ||
+      left + right >= width || top + bottom >= height) {
+    return {error: 'Enter nonnegative margins that leave room for page content.'};
+  }
+  return {width, height, margins};
+}
+
+function pngGeometry(page) {
+  const dpi = Number($('pngDpi').value) || 300;
+  return {dpi, width: Math.round(page.width * dpi), height: Math.round(page.height * dpi)};
+}
+
+function updatePageLayout() {
+  $('customPageFields').classList.toggle('hidden', $('pageSize').value !== 'custom');
+  const page = pageGeometry();
+  const status = $('pageLayoutStatus');
+  status.textContent = page.error || '';
+  status.classList.toggle('layout-error', Boolean(page.error));
+  const png = pngGeometry(page);
+  $('pngDimensions').textContent = page.error ? '' : `${png.width} × ${png.height} pixels per page`;
+  $('printPaper').textContent = page.error ? '' : `@page { size: ${page.width}in ${page.height}in; margin: 0; }`;
+}
+
+function pageShell(geometry, pageNo) {
+  const {width, height, margins} = geometry;
+  const padding = margins.map(value => `${value * PAGE_SCALE}px`).join(' ');
+  return `<div class="print-page" data-page="${pageNo}" style="width:${width * PAGE_SCALE}px;height:${height * PAGE_SCALE}px"><div class="page-inner" style="padding:${padding}"><div class="page-content"></div><div class="page-no">${pageNo}</div></div></div>`;
+}
+function overflows(page) {
+  const content = page.querySelector('.page-content');
+  return content.scrollHeight > content.clientHeight + 1 || content.scrollWidth > content.clientWidth + 1;
+}
+function makePage(geometry,pageNo,container){const temp=document.createElement('div');temp.innerHTML=pageShell(geometry,pageNo);const page=temp.firstElementChild;container.appendChild(page);return page}
+function paginate(solution, geometry = pageGeometry()) {
+  const zone = $('measureZone');
+  zone.replaceChildren();
+  const pages = [];
+  if (geometry.error || !state.items.length) return pages;
+
+  function startPage(item) {
+    const page = makePage(geometry, pages.length + 1, zone);
+    const content = page.querySelector('.page-content');
+    if ($('helperMode').value === 'page') content.innerHTML = helperHTML(item, solution, 'page');
+    return {page, content, helper: content.firstElementChild, items: [], oversize: null};
+  }
+
+  function savePage(current) {
+    pages.push({html: current.page.outerHTML, items: current.items, oversize: current.oversize});
+    current.page.remove();
+  }
+
+  const single = $('layoutMode').value === 'single';
+  let current = startPage(state.items[0]);
+  for (const item of state.items) {
+    let font = Math.max(12, Math.min(30, Number($('fontSize').value) || 17));
+    const template = document.createElement('template');
+    template.innerHTML = puzzleBlock(item, solution, font);
+    let block = template.content.firstElementChild;
+    current.content.insertBefore(block, current.helper);
+    if (current.items.length && (single || current.oversize !== null || overflows(current.page))) {
+      block.remove();
+      savePage(current);
+      current = startPage(item);
+      current.content.insertBefore(block, current.helper);
+    }
+    while (overflows(current.page) && font > 12) {
+      font = Math.max(12, font - 1);
+      block.outerHTML = puzzleBlock(item, solution, font);
+      block = current.content.firstElementChild;
+    }
+    if (overflows(current.page)) current.oversize = item.number;
+    current.items.push(item.number);
+  }
+  savePage(current);
+  return pages;
+}
+function renderPages(){const solution=state.tab==='solution';state.pages=paginate(solution);const host=$('pages');host.innerHTML=state.pages.map(p=>p.html).join('');const all=[...host.querySelectorAll('.print-page')];state.pageIndex=Math.max(0,Math.min(state.pageIndex,all.length-1));all.forEach((p,i)=>p.classList.toggle('hidden',i!==state.pageIndex));$('pageStatus').textContent=all.length ? `Page ${state.pageIndex+1} of ${all.length}${state.pages[state.pageIndex].oversize !== null ? ' • Content does not fit' : ''}` : 'No pages';$('prevBtn').disabled=state.pageIndex<=0;$('nextBtn').disabled=state.pageIndex>=all.length-1;$('solveTip').classList.toggle('hidden',solution);fitPreview()}
+function fitPreview(){const p=$('pages').querySelector('.print-page:not(.hidden)');if(!p)return;const wrap=$('previewWrap');const max=Math.max(0.1,Math.min(1,(wrap.clientWidth-24)/parseFloat(p.style.width)));p.style.zoom=max;p.style.transform='';p.style.marginBottom=''}
 function renderBatch(){const body=$('batchBody');body.innerHTML=state.items.map(it=>`<tr><td><span class="pill">${it.number}</span></td><td>${esc(it.quote)}</td><td>${esc(it.author)}</td><td>${esc(it.category)}</td></tr>`).join('')}
-function render(){if(state.tab==='batch')renderBatch();else renderPages()}
+function render(){updatePageLayout();if(state.tab==='batch')renderBatch();else renderPages()}
 function activateTab(tab){state.tab=tab;state.pageIndex=0;document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));$('previewWrap').style.display=tab==='batch'?'none':'block';$('batchList').style.display=tab==='batch'?'block':'none';$('solveTip').classList.toggle('hidden',tab!=='puzzle');render()}
 function puzzleItem(number){return state.items.find(item=>String(item.number)===String(number))}
 function guessCells(number,cipher){return [...$('pages').querySelectorAll(`.answer-input[data-puzzle-number="${number}"][data-cipher="${cipher}"]`)]}
 function pageGuessCells(cell){const page=cell.closest('.print-page');return page?[...page.querySelectorAll('.answer-input')]:[]}
 function focusRelativeCell(cell,direction){const cells=pageGuessCells(cell),index=cells.indexOf(cell);if(index<0||!cells.length)return;const next=cells[index+direction];if(next)next.focus()}
 function focusNextEmptyCell(cell){const cells=pageGuessCells(cell),index=cells.indexOf(cell);if(index<0)return;const next=cells.slice(index+1).find(node=>!node.value);if(next)next.focus()}
-function setGuess(cell,letter){const number=cell.dataset.puzzleNumber,cipher=cell.dataset.cipher,item=puzzleItem(number);if(!item)return false;if(!item.guesses)item.guesses={};const plain=letter.toUpperCase();const lockedCipher=item.cipher.enc[plain];if(item.revealed.includes(plain)&&lockedCipher!==cipher){cell.value=item.guesses[cipher]||'';toast(`${plain} is already a revealed letter.`);return false}for(const [otherCipher,otherPlain] of Object.entries(item.guesses)){if(otherCipher!==cipher&&otherPlain===plain){delete item.guesses[otherCipher];guessCells(number,otherCipher).forEach(node=>node.value='')}}item.guesses[cipher]=plain;guessCells(number,cipher).forEach(node=>node.value=plain);if(isPuzzleSolved(item))toast(`Puzzle ${item.number} solved!`);return true}
-function clearGuess(cell){const number=cell.dataset.puzzleNumber,cipher=cell.dataset.cipher,item=puzzleItem(number);if(!item||!item.guesses)return;delete item.guesses[cipher];guessCells(number,cipher).forEach(node=>node.value='')}
+function setGuess(cell,letter){const number=cell.dataset.puzzleNumber,cipher=cell.dataset.cipher,item=puzzleItem(number);if(!item)return false;if(!item.guesses)item.guesses={};const plain=letter.toUpperCase();const lockedCipher=item.cipher.enc[plain];if(item.revealed.includes(plain)&&lockedCipher!==cipher){cell.value=item.guesses[cipher]||'';toast(`${plain} is already a revealed letter.`);return false}for(const [otherCipher,otherPlain] of Object.entries(item.guesses)){if(otherCipher!==cipher&&otherPlain===plain){delete item.guesses[otherCipher];guessCells(number,otherCipher).forEach(node=>node.value='')}}item.guesses[cipher]=plain;guessCells(number,cipher).forEach(node=>node.value=plain);if(isPuzzleSolved(item))toast(`Puzzle ${item.number} solved!`);workspaceChanged();return true}
+function clearGuess(cell){const number=cell.dataset.puzzleNumber,cipher=cell.dataset.cipher,item=puzzleItem(number);if(!item||!item.guesses)return;delete item.guesses[cipher];guessCells(number,cipher).forEach(node=>node.value='');workspaceChanged()}
 function isPuzzleSolved(item){const letters=[...new Set((item.quote.toUpperCase().match(/[A-Z]/g)||[]))];return letters.every(plain=>item.revealed.includes(plain)||item.guesses[item.cipher.enc[plain]]===plain)}
 function handleGuessKey(e){const cell=e.target.closest('.answer-input');if(!cell)return;if(/^[a-zA-Z]$/.test(e.key)){e.preventDefault();if(setGuess(cell,e.key))focusNextEmptyCell(cell)}else if(e.key==='Backspace'||e.key==='Delete'){e.preventDefault();clearGuess(cell)}else if(e.key==='ArrowLeft'){e.preventDefault();focusRelativeCell(cell,-1)}else if(e.key==='ArrowRight'||e.key==='Enter'||e.key===' '){e.preventDefault();focusRelativeCell(cell,1)}}
 function handleGuessInput(e){const cell=e.target.closest('.answer-input');if(!cell)return;const match=String(cell.value||'').match(/[A-Z]/i);if(!match){clearGuess(cell);return}if(setGuess(cell,match[0]))focusNextEmptyCell(cell)}
 function handleGuessFocus(e){const cell=e.target.closest('.answer-input');if(!cell)return;setTimeout(()=>{try{cell.select();cell.scrollIntoView({block:'center',inline:'center',behavior:'smooth'})}catch(_){}},80)}
 function handleGuessTap(e){const letterCell=e.target.closest('.letter-cell');if(!letterCell)return;const input=letterCell.querySelector('.answer-input');if(input&&e.target!==input)input.focus()}
-function download(name,type,data){const blob=new Blob([data],{type});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},100)}
+function download(name,type,data){const blob=data instanceof Blob ? data : new Blob([data],{type});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},100)}
 function exportTXT(){if(!state.items.length)return toast('Generate puzzles first.');const out=state.items.map(it=>`PUZZLE ${it.number}\n${encrypt(it.quote,it.cipher.enc)}\n${it.author?`Author: ${it.author}\n`:''}${it.category?`Category: ${it.category}\n`:''}\nSOLUTION\n${it.quote}`).join('\n\n==============================\n\n');download('cryptogram_puzzles.txt','text/plain',out)}
+function exportQuotes() {
+  if (!state.items.length) return toast('Generate puzzles first.');
+  const quotes = state.items.map((item, index) => {
+    const quote = (item.sourceQuote ?? item.quote).replace(/\s+/g, ' ').trim();
+    const author = (item.sourceAuthor ?? item.author ?? '').trim();
+    const attribution = author ? ` — ${author}` : '';
+    return `${index + 1}. ${quote}${attribution}`;
+  });
+  download('cryptogram_quotes.txt', 'text/plain;charset=utf-8', quotes.join('\n') + '\n');
+}
 function exportJSON(){if(!state.items.length)return toast('Generate puzzles first.');download('cryptogram_puzzles.json','application/json',JSON.stringify(state.items.map(it=>({...it,encrypted:encrypt(it.quote,it.cipher.enc)})),null,2))}
-function exportPNG(){const page=$('pages').querySelector('.print-page:not(.hidden)');if(!page)return toast('Generate puzzles first.');const clone=page.cloneNode(true);clone.classList.remove('hidden');clone.style.transform='none';clone.style.margin='0';clone.querySelectorAll('.answer-input').forEach(node=>{node.value='';node.setAttribute('value','');node.removeAttribute('autofocus')});const w=page.offsetWidth,h=page.offsetHeight;const css=[...document.styleSheets].map(s=>{try{return [...s.cssRules].map(r=>r.cssText).join('\n')}catch(e){return''}}).join('\n');const serialized=new XMLSerializer().serializeToString(clone);const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><foreignObject width="100%" height="100%"><div xmlns="http://www.w3.org/1999/xhtml"><style>${css}</style>${serialized}</div></foreignObject></svg>`;const img=new Image();const url=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml;charset=utf-8'}));img.onload=()=>{const scale=3,c=document.createElement('canvas');c.width=w*scale;c.height=h*scale;const ctx=c.getContext('2d');ctx.scale(scale,scale);ctx.fillStyle='#fff';ctx.fillRect(0,0,w,h);ctx.drawImage(img,0,0);URL.revokeObjectURL(url);c.toBlob(blob=>{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`cryptogram_${state.tab}_page_${state.pageIndex+1}.png`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),100)},'image/png')};img.onerror=()=>{URL.revokeObjectURL(url);toast('PNG export is blocked by this browser. Use Print / Save PDF instead.')};img.src=url}
+const CRC_TABLE = Uint32Array.from({length: 256}, (_, value) => {
+  for (let bit = 0; bit < 8; bit++) {
+    value = (value >>> 1) ^ ((value & 1) ? 0xedb88320 : 0);
+  }
+  return value >>> 0;
+});
 
-const SETTINGS_IDS=['difficulty','puzzleNumber','revealRange','revealCount','avoidSelf','uppercase','pageSize','layoutMode','fontFamily','fontSize','puzzleGap','helperMode','showAuthorPuzzle','showCategory','autoSaveSettings'];
+function crc32(bytes) {
+  let crc = 0xffffffff;
+  for (const byte of bytes) crc = (crc >>> 8) ^ CRC_TABLE[(crc ^ byte) & 255];
+  return (crc ^ 0xffffffff) >>> 0;
+}
+
+function paintPageText(ctx, page, origin) {
+  const walker = document.createTreeWalker(page, NodeFilter.SHOW_TEXT);
+  const range = document.createRange();
+  for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+    if (!node.data.trim()) continue;
+    const style = getComputedStyle(node.parentElement);
+    ctx.font = `${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+    ctx.fillStyle = style.color;
+    if ('letterSpacing' in ctx) ctx.letterSpacing = style.letterSpacing === 'normal' ? '0px' : style.letterSpacing;
+    if ('wordSpacing' in ctx) ctx.wordSpacing = style.wordSpacing === 'normal' ? '0px' : style.wordSpacing;
+
+    function draw(text, rect) {
+      if (!rect.width || !text.trim()) return;
+      const metrics = ctx.measureText(text);
+      const ascent = metrics.fontBoundingBoxAscent ?? metrics.actualBoundingBoxAscent;
+      const descent = metrics.fontBoundingBoxDescent ?? metrics.actualBoundingBoxDescent;
+      const baseline = rect.top - origin.top + (rect.height + ascent - descent) / 2;
+      ctx.fillText(text, rect.left - origin.left, baseline);
+    }
+
+    const content = style.textTransform === 'uppercase' ? node.data.toUpperCase() : node.data;
+    range.selectNodeContents(node);
+    const rects = range.getClientRects();
+    if (rects.length === 1) {
+      draw(content, rects[0]);
+    } else if (rects.length > 1) {
+      let start = 0;
+      let lineTop;
+      let offset = 0;
+      for (const char of node.data) {
+        range.setStart(node, offset);
+        range.setEnd(node, offset + char.length);
+        const rect = range.getBoundingClientRect();
+        if (lineTop !== undefined && Math.abs(rect.top - lineTop) > 1) {
+          range.setStart(node, start);
+          range.setEnd(node, offset);
+          draw(content.slice(start, offset), range.getBoundingClientRect());
+          start = offset;
+        }
+        lineTop = rect.top;
+        offset += char.length;
+      }
+      range.setStart(node, start);
+      range.setEnd(node, offset);
+      draw(content.slice(start), range.getBoundingClientRect());
+    }
+  }
+}
+
+function paintPageLines(ctx, page, origin) {
+  for (const node of page.querySelectorAll('.answer-input, .puzzle-block, .page-helper, .alpha-cell')) {
+    const rect = node.getBoundingClientRect();
+    const style = getComputedStyle(node);
+    const x = rect.left - origin.left;
+    const y = rect.top - origin.top;
+    const {width, height} = rect;
+    const borders = [
+      ['Top', x, y, width, true],
+      ['Right', x + width, y, height, false],
+      ['Bottom', x, y + height, width, true],
+      ['Left', x, y, height, false]
+    ];
+    for (const [side, left, top, length, horizontal] of borders) {
+      const size = parseFloat(style[`border${side}Width`]);
+      if (!size || !length) continue;
+      const inset = side === 'Right' || side === 'Bottom' ? -size / 2 : size / 2;
+      const startX = left + (horizontal ? 0 : inset);
+      const startY = top + (horizontal ? inset : 0);
+      const dotted = style[`border${side}Style`] === 'dotted';
+      ctx.strokeStyle = style[`border${side}Color`];
+      ctx.lineWidth = size;
+      ctx.lineCap = dotted ? 'round' : 'butt';
+      ctx.setLineDash(dotted ? [0, size * 2.5] : []);
+      ctx.beginPath();
+      ctx.moveTo(startX, startY);
+      ctx.lineTo(startX + (horizontal ? length : 0), startY + (horizontal ? 0 : length));
+      ctx.stroke();
+    }
+  }
+}
+
+function pngWithResolution(bytes, dpi) {
+  // Replace the canvas encoder's density with the requested pixels per metre.
+  const density = new Uint8Array(21);
+  const chunk = new DataView(density.buffer);
+  const ppm = Math.round(dpi / 0.0254);
+  chunk.setUint32(0, 9);
+  density.set([112, 72, 89, 115], 4); // pHYs
+  chunk.setUint32(8, ppm);
+  chunk.setUint32(12, ppm);
+  density[16] = 1;
+  chunk.setUint32(17, crc32(density.subarray(4, 17)));
+  const parts = [bytes.subarray(0, 8)];
+  const input = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  for (let offset = 8; offset + 12 <= bytes.length;) {
+    const end = offset + input.getUint32(offset) + 12;
+    const type = input.getUint32(offset + 4);
+    if (type !== 0x70485973) parts.push(bytes.subarray(offset, end)); // pHYs
+    if (type === 0x49484452) parts.push(density); // IHDR
+    offset = end;
+  }
+  return new Blob(parts, {type: 'image/png'});
+}
+
+async function renderPagePNG(html, pixels) {
+  const stage = document.createElement('div');
+  stage.className = 'measure-zone';
+  stage.innerHTML = html;
+  document.body.appendChild(stage);
+  const canvas = document.createElement('canvas');
+  try {
+    const page = stage.firstElementChild;
+    const bounds = page.getBoundingClientRect();
+    canvas.width = pixels.width;
+    canvas.height = pixels.height;
+    const ctx = canvas.getContext('2d', {alpha: false});
+    if (!ctx) throw new Error('This browser could not allocate the PNG canvas.');
+    ctx.scale(pixels.width / bounds.width, pixels.height / bounds.height);
+    ctx.fillStyle = '#fff';
+    ctx.fillRect(0, 0, bounds.width, bounds.height);
+    const padding = getComputedStyle(page.querySelector('.page-inner'));
+    const left = parseFloat(padding.paddingLeft);
+    const top = parseFloat(padding.paddingTop);
+    const right = parseFloat(padding.paddingRight);
+    const bottom = parseFloat(padding.paddingBottom);
+    ctx.beginPath();
+    ctx.rect(left, top, bounds.width - left - right, bounds.height - top - bottom);
+    ctx.clip();
+    paintPageLines(ctx, page, bounds);
+    paintPageText(ctx, page, bounds);
+    const image = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+    if (!image) throw new Error('The browser could not encode the PNG. Try a lower resolution.');
+    return pngWithResolution(new Uint8Array(await image.arrayBuffer()), pixels.dpi);
+  } finally {
+    stage.remove();
+    canvas.width = canvas.height = 1;
+  }
+}
+
+// PNG data is already compressed. Store it directly in a standard ZIP archive.
+function makePageZip() {
+  const files = [];
+  const directory = [];
+  const encoder = new TextEncoder();
+  let position = 0;
+  let directorySize = 0;
+
+  return {
+    async add(name, blob) {
+      const path = encoder.encode(name);
+      const size = blob.size;
+      const nextPosition = position + 30 + path.length + size;
+      const nextDirectorySize = directorySize + 46 + path.length;
+      if (directory.length >= 65535 || nextPosition + nextDirectorySize + 22 >= 0xffffffff) {
+        throw new Error('The ZIP is too large. Try a lower resolution or export a smaller batch.');
+      }
+
+      const checksum = crc32(new Uint8Array(await blob.arrayBuffer()));
+      const header = new Uint8Array(30 + path.length);
+      const local = new DataView(header.buffer);
+      local.setUint32(0, 0x04034b50, true);
+      local.setUint16(4, 20, true);
+      local.setUint16(12, 33, true); // DOS date: January 1, 1980
+      local.setUint32(14, checksum, true);
+      local.setUint32(18, size, true);
+      local.setUint32(22, size, true);
+      local.setUint16(26, path.length, true);
+      header.set(path, 30);
+
+      const entry = new Uint8Array(46 + path.length);
+      const central = new DataView(entry.buffer);
+      central.setUint32(0, 0x02014b50, true);
+      central.setUint16(4, 20, true);
+      entry.set(header.subarray(4, 28), 6);
+      central.setUint32(42, position, true);
+      entry.set(path, 46);
+      directory.push(entry);
+      files.push(header, blob);
+      position = nextPosition;
+      directorySize = nextDirectorySize;
+    },
+    finish() {
+      const footer = new DataView(new ArrayBuffer(22));
+      footer.setUint32(0, 0x06054b50, true);
+      footer.setUint16(8, directory.length, true);
+      footer.setUint16(10, directory.length, true);
+      footer.setUint32(12, directorySize, true);
+      footer.setUint32(16, position, true);
+      return new Blob([...files, ...directory, footer.buffer], {type: 'application/zip'});
+    }
+  };
+}
+
+async function exportPNG(allPages) {
+  const status = $('exportStatus');
+  const geometry = pageGeometry();
+  if (geometry.error) {
+    status.textContent = geometry.error;
+    return;
+  }
+  if (!state.items.length || (!allPages && state.tab === 'batch')) {
+    status.textContent = 'Generate puzzles and open a page to export.';
+    return;
+  }
+  const pixels = pngGeometry(geometry);
+  if (pixels.width > 16384 || pixels.height > 16384 || pixels.width * pixels.height > 40_000_000) {
+    status.textContent = 'This page is too large at the selected resolution. Choose a lower DPI.';
+    return;
+  }
+
+  const locked = ['pngBtn', 'allPngBtn', 'customFontFile', 'loadSettingsBtn', 'importSettingsBtn', 'clearSettingsBtn'];
+  if (locked.some(id => $(id).disabled)) return;
+  installedFontMenu.disabled = true;
+  locked.forEach(id => $(id).disabled = true);
+  try {
+    const types = allPages ? ['puzzle', 'solution'] : [state.tab];
+    const pageIndex = state.pageIndex;
+    const groups = types.map(type => ({
+      type,
+      pages: paginate(type === 'solution', geometry)
+        .map((page, index) => ({...page, number: index + 1}))
+        .filter((page, index) => allPages || index === pageIndex)
+    }));
+    const total = groups.reduce((count, group) => count + group.pages.length, 0);
+    if (!total) throw new Error('Open a puzzle or solution page to export.');
+
+    for (const {pages} of groups) {
+      const oversized = pages.find(page => page.oversize !== null);
+      if (oversized) {
+        throw new Error(`Puzzle ${oversized.oversize} does not fit. Use a larger page or smaller margins.`);
+      }
+    }
+
+    const zip = allPages ? makePageZip() : null;
+    const digits = Math.max(2, ...groups.map(group => String(group.pages.length).length));
+    let completed = 0;
+    for (const {type, pages} of groups) {
+      const folder = type === 'solution' ? 'Solution' : 'Puzzle';
+      for (const page of pages) {
+        status.textContent = `Exporting page ${completed + 1} of ${total}…`;
+        const png = await renderPagePNG(page.html, pixels);
+        const number = String(page.number).padStart(digits, '0');
+        if (zip) await zip.add(`${folder}/${number}. ${folder} Page.png`, png);
+        else download(`cryptogram_${type}_page_${number}.png`, 'image/png', png);
+        completed++;
+      }
+    }
+    if (zip) download('cryptogram_pages.zip', 'application/zip', zip.finish());
+    status.textContent = `Exported ${completed} PNG ${completed === 1 ? 'page' : 'pages'}.`;
+  } catch (error) {
+    console.error(error);
+    status.textContent = error.message || 'PNG export failed.';
+  } finally {
+    locked.forEach(id => $(id).disabled = false);
+    installedFontMenu.disabled = installedFontFaces.size === 0;
+  }
+}
+
+const SETTINGS_IDS=['difficulty','puzzleNumber','revealRange','revealCount','avoidSelf','uppercase','pageSize','layoutMode','fontFamily','fontSize','puzzleGap','helperMode','showAuthorPuzzle','showCategory','autoSaveSettings',...PAGE_FIELDS.slice(1)];
 function collectSettings(){const out={version:2};for(const id of SETTINGS_IDS){const el=$(id);if(!el)continue;out[id]=(el.type==='checkbox')?el.checked:el.value}return out}
 function blobToDataURL(blob){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(reader.error);reader.readAsDataURL(blob)})}
 function dataURLToBlob(dataURL){const parts=String(dataURL).split(',');const meta=parts[0]||'';const mime=(meta.match(/data:([^;]+)/)||[])[1]||'application/octet-stream';const binary=atob(parts[1]||'');const bytes=new Uint8Array(binary.length);for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);return new Blob([bytes],{type:mime})}
-async function exportSettingsFile(){try{const backup={app:'Cryptogram Puzzle Generator',format:'settings-backup',version:1,exportedAt:new Date().toISOString(),settings:collectSettings(),customFont:null};const font=await dbGetFont().catch(()=>null);if(font&&font.data){const blob=font.data instanceof Blob?font.data:new Blob([font.data],{type:font.type||'font/ttf'});backup.customFont={name:font.name||'Custom font',type:blob.type,dataURL:await blobToDataURL(blob)}}download(`cryptogram_settings_${new Date().toISOString().slice(0,10)}.json`,'application/json',JSON.stringify(backup,null,2));updateSettingsStatus('Settings backup exported successfully.');toast('Settings exported.')}catch(err){console.error(err);updateSettingsStatus('Settings backup could not be exported.');toast('Could not export settings.')}}
-async function importSettingsFile(file){if(!file)return;try{const text=await file.text();const backup=JSON.parse(text);const data=backup&&backup.settings?backup.settings:backup;if(!data||typeof data!=='object')throw new Error('Invalid settings file');if(backup.customFont&&backup.customFont.dataURL){const blob=dataURLToBlob(backup.customFont.dataURL);await dbPutFont({name:backup.customFont.name||'Imported font',type:backup.customFont.type||blob.type,data:blob});await activateCustomFont({name:backup.customFont.name||'Imported font',type:backup.customFont.type||blob.type,data:blob},false)}applySettings(data);localStorage.setItem(SETTINGS_KEY,JSON.stringify(collectSettings()));if($('fontFamily').value==='custom'&&!state.customFontName){const record=await dbGetFont().catch(()=>null);if(record)await activateCustomFont(record,false);else $('fontFamily').value='courier'}state.pageIndex=0;render();updateSettingsStatus(`Imported settings from ${file.name}. They are now saved for startup.`);toast('Settings imported and saved.')}catch(err){console.error(err);updateSettingsStatus('The selected settings file is invalid or could not be imported.');toast('Could not import settings.')}finally{$('importSettingsFile').value=''}}
+async function exportSettingsFile(){try{const backup={app:'Cryptogram Puzzle Generator',format:'settings-backup',version:1,exportedAt:new Date().toISOString(),settings:collectSettings(),customFont:null};const font=state.customFontRecord || await readSavedFont();if(font&&font.data){const blob=font.data instanceof Blob?font.data:new Blob([font.data],{type:font.type||'font/ttf'});backup.customFont={name:font.name||'Custom font',type:blob.type,dataURL:await blobToDataURL(blob)}}download(`cryptogram_settings_${new Date().toISOString().slice(0,10)}.json`,'application/json',JSON.stringify(backup,null,2));updateSettingsStatus('Settings backup exported successfully.');toast('Settings exported.')}catch(err){console.error(err);updateSettingsStatus('Settings backup could not be exported.');toast('Could not export settings.')}}
+async function importSettingsFile(file){if(!file)return;try{const text=await file.text();const backup=JSON.parse(text);const data=backup&&backup.settings?backup.settings:backup;if(!data||typeof data!=='object')throw new Error('Invalid settings file');if(backup.customFont&&backup.customFont.dataURL){const blob=dataURLToBlob(backup.customFont.dataURL);if(!await activateCustomFont({name:backup.customFont.name||'Imported font',type:backup.customFont.type||blob.type,data:blob},true))throw new Error('Invalid backup font')}applySettings(data);await restoreSavedFont();localStorage.setItem(SETTINGS_KEY,JSON.stringify(collectSettings()));state.pageIndex=0;render();updateSettingsStatus(`Imported settings from ${file.name}. They are now saved for startup.`);workspaceChanged();toast('Settings imported and saved.')}catch(err){console.error(err);updateSettingsStatus('The selected settings file is invalid or could not be imported.');toast('Could not import settings.')}finally{$('importSettingsFile').value=''}}
 function applySettings(data){if(!data||typeof data!=='object')return false;for(const id of SETTINGS_IDS){const el=$(id);if(!el||data[id]===undefined)continue;if(el.type==='checkbox')el.checked=Boolean(data[id]);else el.value=String(data[id])}$('revealRange').value=$('revealCount').value;state.pageIndex=0;render();return true}
 function updateSettingsStatus(text){$('settingsStatus').textContent=text}
 function saveSettings(silent=false){try{localStorage.setItem(SETTINGS_KEY,JSON.stringify(collectSettings()));const stamp=new Date().toLocaleString();updateSettingsStatus(`Settings saved: ${stamp}. They will load automatically next time.`);if(!silent)toast('Settings saved.')}catch(err){console.error(err);updateSettingsStatus('Settings could not be saved in this browser.');if(!silent)toast('Could not save settings.')}}
-async function loadSettings(silent=false){try{const raw=localStorage.getItem(SETTINGS_KEY);if(!raw){updateSettingsStatus('No saved settings were found.');if(!silent)toast('No saved settings found.');return false}applySettings(JSON.parse(raw));if($('fontFamily').value==='custom'&&!state.customFontName){const record=await dbGetFont().catch(()=>null);if(record)await activateCustomFont(record,false);else{$('fontFamily').value='courier';$('customFontStatus').textContent='Saved custom font was not found; Courier New is being used.'}}state.pageIndex=0;render();updateSettingsStatus('Saved settings loaded successfully.');if(!silent)toast('Saved settings loaded.');return true}catch(err){console.error(err);updateSettingsStatus('Saved settings were damaged or could not be loaded.');if(!silent)toast('Could not load saved settings.');return false}}
-async function clearSavedSettings(){localStorage.removeItem(SETTINGS_KEY);await dbDeleteFont().catch(()=>{});state.customFontName='';if(state.customFontObjectUrl){URL.revokeObjectURL(state.customFontObjectUrl);state.customFontObjectUrl=''}$('customFontFile').value='';$('customFontStatus').textContent='No custom font loaded.';if($('fontFamily').value==='custom')$('fontFamily').value='courier';updateSettingsStatus('Saved settings and stored custom font were deleted.');state.pageIndex=0;render();toast('Saved settings deleted.')}
-function autoSaveMaybe(){if($('autoSaveSettings').checked)saveSettings(true)}
-$('generateBtn').addEventListener('click',generateSingle);$('newCipherBtn').addEventListener('click',generateSingle);$('batchBtn').addEventListener('click',generateBatch);$('clearBatchBtn').addEventListener('click',()=>{$('batchInput').value='';state.items=[];render();toast('Batch cleared.')});
+async function loadSettings(silent = false) {
+  let settings;
+  let failed = false;
+  try {
+    const raw = localStorage.getItem(SETTINGS_KEY);
+    if (raw) settings = JSON.parse(raw);
+  } catch (error) {
+    console.error(error);
+    failed = true;
+  }
+
+  if (settings) applySettings(settings);
+  await restoreSavedFont();
+  if (!settings && silent && state.customFontFace) $('fontFamily').value = 'custom';
+  state.pageIndex = 0;
+  render();
+
+  const message = failed ? 'Saved settings could not be loaded.'
+    : settings ? 'Saved settings loaded successfully.' : 'No saved settings were found.';
+  updateSettingsStatus(message);
+  if (!silent) toast(message);
+  return Boolean(settings);
+}
+async function clearSavedSettings(){localStorage.removeItem(SETTINGS_KEY);localStorage.removeItem(FONT_FALLBACK_KEY);await dbDeleteFont().catch(()=>{});if(state.customFontFace)document.fonts.delete(state.customFontFace);state.customFontFace=null;state.customFontRecord=null;$('customFontFile').value='';$('customFontStatus').textContent='No custom font loaded.';if($('fontFamily').value==='custom')$('fontFamily').value='courier';updateSettingsStatus('Saved settings and stored custom font were deleted.');state.pageIndex=0;render();workspaceChanged();toast('Saved settings deleted.')}
+function autoSaveMaybe(){if($('autoSaveSettings').checked||cloud.session)saveSettings(true);workspaceChanged()}
+$('generateBtn').addEventListener('click',generateSingle);$('newCipherBtn').addEventListener('click',generateSingle);$('batchBtn').addEventListener('click',generateBatch);$('clearBatchBtn').addEventListener('click',()=>{if(($('batchInput').value.trim()||state.items.length)&&!confirm('Clear the quote list and generated puzzles?'))return;$('batchInput').value='';state.items=[];render();updateQuoteCount();$('quoteStatus').textContent='';workspaceChanged();toast('Batch cleared.')});
 $('difficulty').addEventListener('change',e=>{const n=e.target.value==='easy'?4:e.target.value==='medium'?2:e.target.value==='hard'?0:Number($('revealCount').value)||0;$('revealRange').value=n;$('revealCount').value=n});$('revealRange').addEventListener('input',e=>$('revealCount').value=e.target.value);$('revealCount').addEventListener('input',e=>$('revealRange').value=Math.max(0,Math.min(8,Number(e.target.value)||0)));
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>activateTab(b.dataset.tab)));$('prevBtn').addEventListener('click',()=>{if(state.pageIndex>0){state.pageIndex--;renderPages()}});$('nextBtn').addEventListener('click',()=>{if(state.pageIndex<state.pages.length-1){state.pageIndex++;renderPages()}});
 $('pages').addEventListener('keydown',handleGuessKey);
 $('pages').addEventListener('input',handleGuessInput);
 $('pages').addEventListener('focusin',handleGuessFocus);
 $('pages').addEventListener('click',handleGuessTap);
-['pageSize','layoutMode','fontFamily','fontSize','puzzleGap','helperMode','showAuthorPuzzle','showCategory'].forEach(id=>$(id).addEventListener('input',()=>{state.pageIndex=0;render();autoSaveMaybe()}));
+[...PAGE_FIELDS,'layoutMode','fontFamily','fontSize','puzzleGap','helperMode','showAuthorPuzzle','showCategory'].forEach(id=>$(id).addEventListener('input',()=>{state.pageIndex=0;render();autoSaveMaybe()}));
 ['difficulty','puzzleNumber','revealRange','revealCount','avoidSelf','uppercase','autoSaveSettings'].forEach(id=>$(id).addEventListener('change',autoSaveMaybe));
-$('customFontFile').addEventListener('change',handleCustomFontFile);$('saveSettingsBtn').addEventListener('click',()=>saveSettings(false));$('loadSettingsBtn').addEventListener('click',()=>loadSettings(false));$('exportSettingsBtn').addEventListener('click',exportSettingsFile);$('importSettingsBtn').addEventListener('click',()=>$('importSettingsFile').click());$('importSettingsFile').addEventListener('change',e=>importSettingsFile(e.target.files&&e.target.files[0]));$('clearSettingsBtn').addEventListener('click',clearSavedSettings);
-$('printBtn').addEventListener('click',()=>{const current=state.pageIndex;[...$('pages').children].forEach(p=>p.classList.remove('hidden'));window.print();state.pageIndex=current;renderPages()});$('pngBtn').addEventListener('click',exportPNG);$('txtBtn').addEventListener('click',exportTXT);$('jsonBtn').addEventListener('click',exportJSON);window.addEventListener('resize',fitPreview);
-async function startApp(){await loadSettings(true);if(document.fonts&&document.fonts.ready)await document.fonts.ready;generateSingle()}
+installedFontButton.addEventListener('click', listInstalledFonts);
+installedFontMenu.addEventListener('change', useInstalledFont);
+$('customFontFile').addEventListener('change',handleCustomFontFile);$('saveSettingsBtn').addEventListener('click',()=>{saveSettings(false);workspaceChanged()});$('loadSettingsBtn').addEventListener('click',async()=>{await loadSettings(false);workspaceChanged()});$('exportSettingsBtn').addEventListener('click',exportSettingsFile);$('importSettingsBtn').addEventListener('click',()=>$('importSettingsFile').click());$('importSettingsFile').addEventListener('change',e=>importSettingsFile(e.target.files&&e.target.files[0]));$('clearSettingsBtn').addEventListener('click',clearSavedSettings);
+$('printBtn').addEventListener('click',()=>{const current=state.pageIndex;[...$('pages').children].forEach(p=>p.classList.remove('hidden'));window.print();state.pageIndex=current;renderPages()});$('pngBtn').addEventListener('click',()=>exportPNG(false));$('allPngBtn').addEventListener('click',()=>exportPNG(true));$('quotesBtn').addEventListener('click',exportQuotes);$('txtBtn').addEventListener('click',exportTXT);$('jsonBtn').addEventListener('click',exportJSON);window.addEventListener('resize',fitPreview);
+// V16: quote imports, local workspace, portable JSON, and optional Supabase sync.
+const WORKSPACE_KEY='cryptogramWorkspaceV16', CLOUD_CONFIG_KEY='cryptogramCloudConfigV16',
+  CLOUD_SESSION_KEY='cryptogramCloudSessionV16', CLOUD_META_KEY='cryptogramCloudMetaV16';
+const CONTENT_IDS=['batchInput','quoteInput','authorInput','categoryInput','hintInput'];
+const cloud={session:null,config:null,busy:false,conflict:false,applying:false,timer:null,poll:null};
+let workspaceReady=false;
+const cleanField=v=>String(v??'').replace(/\s+/g,' ').trim();
+
+function parseDelimited(text,delimiter) {
+  // RFC-style quoted cells, including doubled quotes and embedded separators/newlines.
+  const rows=[]; let row=[],field='',quoted=false,closed=false;
+  const endField=()=>{row.push(cleanField(field));field='';closed=false};
+  const endRow=()=>{endField();if(row.some(Boolean))rows.push(row);row=[]};
+  text=String(text).replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n');
+  for(let i=0;i<text.length;i++){
+    const c=text[i];
+    if(quoted){
+      if(c==='"'){
+        if(text[i+1]==='"'){field+='"';i++}else{quoted=false;closed=true}
+      }else field+=c;
+    }else if(c===delimiter){endField()}
+    else if(c==='\n'){endRow()}
+    else if(c==='"'&&!field.trim()&&!closed){
+      // A leading double quote without a closing one is valid literal text in the legacy pipe format.
+      if(delimiter==='|'&&!text.slice(i+1).split('\n')[0].includes('"'))field+=c;
+      else{field='';quoted=true}
+    }else if(closed&&/\s/.test(c))continue;
+    else if(closed){if(delimiter!=='|')throw Error('Unexpected text after a quoted CSV field.');field='"'+field+'"'+c;closed=false}
+    else field+=c;
+  }
+  if(quoted)throw Error('Unclosed quoted field. Check the file format.');
+  if(field||row.length)endRow();
+  return rows;
+}
+function normalizeRows(rows, allowHeader=true) {
+  const normalized=[];
+  for(let i=0;i<rows.length;i++){
+    const r=rows[i];
+    if(allowHeader&&i===0&&/^(quote|quotation|sentence|text)$/i.test(r[0])&&
+      (r.length===1||/^(author|author\s*\/\s*source|source)$/i.test(r[1]||'')))continue;
+    if(r.length>4)throw Error('Row '+(i+1)+' has more than four fields. Put separators inside double quotes.');
+    if(!r[0])throw Error('Row '+(i+1)+' has no quotation.');
+    normalized.push([r[0],r[1]||'',r[2]||'',r[3]||'']);
+  }
+  return normalized;
+}
+function parseBatchText(text){return normalizeRows(parseDelimited(text,'|'))}
+function countSep(line,sep){
+  let n=0,quoted=false;
+  for(let i=0;i<line.length;i++){if(line[i]==='"'){if(quoted&&line[i+1]==='"')i++;else quoted=!quoted}else if(!quoted&&line[i]===sep)n++}
+  return n;
+}
+function parseQuoteFile(text,name){
+  const line=String(text).replace(/^\uFEFF/,'').split(/\r?\n/).find(s=>s.trim())||'';
+  let delimiter='|';
+  if(/\.(csv|tsv)$/i.test(name)){
+    if(/\.tsv$/i.test(name))delimiter='\t';
+    else{
+      const candidates=[',',';','\t','|'].map(d=>[d,countSep(line,d)]).sort((a,b)=>b[1]-a[1]);
+      delimiter=candidates[0][0];
+    }
+  }
+  return normalizeRows(parseDelimited(text,delimiter));
+}
+function serializeRows(rows){
+  const field=v=>{const a=cleanField(v);return /[|"\n\r]/.test(a)?'"'+a.replace(/"/g,'""')+'"':a};
+  return rows.map(r=>r.map(field).join(' | ')).join('\n');
+}
+function updateQuoteCount(){
+  try{
+    const n=parseBatchText($('batchInput').value).length;
+    $('quoteCount').textContent=n+' quote'+(n===1?'':'s')+' in the batch list';
+    $('shuffleQuotesBtn').disabled=n<2;$('saveQuoteListBtn').disabled=n===0;
+  }catch(e){$('quoteCount').textContent=e.message;$('shuffleQuotesBtn').disabled=true;$('saveQuoteListBtn').disabled=true}
+}
+async function importQuotes(file){
+  if(!file)return;
+  try{
+    if(file.size>5_000_000)throw Error('Use a smaller file (maximum 5 MB per import).');
+    const rows=parseQuoteFile(await file.text(),file.name);
+    if(!rows.length)throw Error('No quotations found in the file.');
+    const existing=$('batchInput').value.trim(),append=$('importMode').value==='append';
+    // Existing lines and generated puzzles remain untouched unless the user approves replacement.
+    if(existing&&!append&&!confirm('Replace the current quote list with '+rows.length+' imported quotes? (Generated pages remain unchanged until Generate Batch.)'))return;
+    $('batchInput').value=serializeRows(append?[...parseBatchText(existing),...rows]:rows);
+    $('quoteStatus').textContent=(append?'Appended ':'Imported ')+rows.length+' quotes from '+file.name+'. Select Generate Batch when ready.';
+    updateQuoteCount();workspaceChanged();toast('Quote list imported.');
+  }catch(e){$('quoteStatus').textContent=e.message;toast('Import failed.')}
+  finally{$('quoteFile').value=''}
+}
+$('loadQuotesBtn').addEventListener('click',()=>$('quoteFile').click());
+$('quoteFile').addEventListener('change',e=>importQuotes(e.target.files[0]));
+$('shuffleQuotesBtn').addEventListener('click',()=>{
+  try{
+    const rows=parseBatchText($('batchInput').value);
+    if(rows.length<2)return;
+    let mixed=shuffled(rows);
+    if(mixed.every((r,i)=>r===rows[i]))mixed=[...mixed.slice(1),mixed[0]];
+    $('batchInput').value=serializeRows(mixed);
+    $('quoteStatus').textContent='Quote order shuffled. Select Generate Batch to apply it to the puzzle pages.';
+    updateQuoteCount();workspaceChanged();toast('Quote list shuffled.');
+  }catch(e){toast(e.message)}
+});
+$('saveQuoteListBtn').addEventListener('click',()=>{
+  try{
+    const rows=parseBatchText($('batchInput').value);
+    if(rows.length)download('cryptogram_quote_list.txt','text/plain;charset=utf-8',serializeRows(rows)+'\n');
+  }catch(e){toast(e.message)}
+});
+$('jumpQuotes').addEventListener('click',()=>$('quotePanel').scrollIntoView({behavior:'smooth'}));
+$('jumpPreview').addEventListener('click',()=>$('workspace').scrollIntoView({behavior:'smooth'}));
+$('jumpSync').addEventListener('click',()=>$('dataPanel').scrollIntoView({behavior:'smooth'}));
+
+function captureWorkspace(){
+  return {format:'cryptogram-workspace',version:1,content:Object.fromEntries(CONTENT_IDS.map(id=>[id,$(id).value])),
+    items:JSON.parse(JSON.stringify(state.items)),settings:collectSettings()};
+}
+function safeString(x,max=500_000){
+  if(typeof x!=='string'||x.length>max)throw Error('Invalid workspace text.');
+  return x;
+}
+function validateWorkspace(data){
+  if(!data||data.format!=='cryptogram-workspace'||data.version!==1||!data.content||
+    !Array.isArray(data.items)||!data.settings||typeof data.settings!=='object')throw Error('Invalid V16 workspace backup.');
+  if(data.items.length>20000)throw Error('Workspace contains too many generated puzzles.');
+  const content={};
+  for(const id of CONTENT_IDS)content[id]=safeString(data.content[id],id==='batchInput'?5_000_000:500_000);
+  const alpha='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+  const items=data.items.map(it=>{
+    if(!it||!Number.isSafeInteger(it.number)||it.number<1||!it.cipher?.enc||!Array.isArray(it.revealed))throw Error('Invalid generated puzzle.');
+    const enc={},dec={};
+    for(const c of alpha){const v=it.cipher.enc[c];if(!alpha.includes(v)||dec[v])throw Error('Invalid cipher mapping.');enc[c]=v;dec[v]=c}
+    if(!it.revealed.every(c=>alpha.includes(c)))throw Error('Invalid revealed letters.');
+    const guesses={};
+    for(const [k,v] of Object.entries(it.guesses||{})){if(!alpha.includes(k)||!alpha.includes(v))throw Error('Invalid saved guess.');guesses[k]=v}
+    const quote=safeString(it.quote),author=safeString(it.author??''),sourceQuote=safeString(it.sourceQuote??quote),sourceAuthor=safeString(it.sourceAuthor??author);
+    return {quote,sourceQuote,author,sourceAuthor,category:safeString(it.category??''),hint:safeString(it.hint??''),number:it.number,
+      cipher:{enc,dec},revealed:[...it.revealed],guesses,created:safeString(it.created??'',100)};
+  });
+  const settings={version:2};
+  for(const id of SETTINGS_IDS){
+    const el=$(id),v=data.settings[id];
+    if(v===undefined)continue;
+    if(el.type==='checkbox'){if(typeof v!=='boolean')throw Error('Invalid setting: '+id);settings[id]=v}
+    else if(el.tagName==='SELECT'){if(![...el.options].some(o=>o.value===String(v)))throw Error('Invalid setting: '+id);settings[id]=String(v)}
+    else {if(typeof v!=='string'&&typeof v!=='number')throw Error('Invalid setting: '+id);settings[id]=String(v)}
+  }
+  return {format:'cryptogram-workspace',version:1,content,items,settings};
+}
+function persistWorkspace(){
+  try{
+    localStorage.setItem(WORKSPACE_KEY,JSON.stringify(captureWorkspace()));
+    $('workspaceStatus').textContent='Workspace saved on this device.';
+    return true;
+  }catch(e){$('workspaceStatus').textContent='Local storage is unavailable or full. Export a workspace backup to avoid losing edits.';return false}
+}
+function applyWorkspace(data,{settings=true}={}){
+  const v=validateWorkspace(data);
+  cloud.applying=true;
+  try{
+    for(const id of CONTENT_IDS)$(id).value=v.content[id];
+    state.items=v.items;
+    if(settings){
+      applySettings(v.settings);
+      if($('fontFamily').value==='custom'&&!state.customFontFace)$('customFontStatus').textContent='Custom font unavailable on this device; load the same font file to restore its appearance.';
+      saveSettings(true);
+    }
+    state.pageIndex=0;activateTab(state.tab);updateQuoteCount();persistWorkspace();
+  }finally{cloud.applying=false}
+}
+function restoreLocalWorkspace(){
+  try{
+    const raw=localStorage.getItem(WORKSPACE_KEY);
+    if(!raw)return false;
+    applyWorkspace(JSON.parse(raw),{settings:false});
+    return true;
+  }catch(e){$('workspaceStatus').textContent='Saved workspace could not be restored. Import a JSON backup if available.';return false}
+}
+function workspaceChanged(){
+  if(!workspaceReady||cloud.applying)return;
+  persistWorkspace();
+  if(cloud.session){
+    // Connected devices must remember the same settings across a reload, even if V15 autosave is off.
+    try{if(localStorage.getItem(SETTINGS_KEY)!==JSON.stringify(collectSettings()))saveSettings(true)}catch(_){}
+    scheduleSync();
+  }
+}
+$('workspaceBackupBtn').addEventListener('click',()=>download('cryptogram_workspace_v16.json','application/json',JSON.stringify(captureWorkspace(),null,2)));
+$('workspaceRestoreBtn').addEventListener('click',()=>$('workspaceFile').click());
+$('workspaceFile').addEventListener('change',async e=>{
+  const file=e.target.files[0];
+  if(!file)return;
+  try{
+    const value=validateWorkspace(JSON.parse(await file.text()));
+    if(!confirm('Restore this backup and replace the current local workspace?'))return;
+    applyWorkspace(value);workspaceChanged();toast('Workspace restored.');
+  }catch(err){$('workspaceStatus').textContent=err.message;toast('Could not restore workspace.')}
+  finally{e.target.value=''}
+});
+CONTENT_IDS.forEach(id=>$(id).addEventListener('input',()=>{
+  if(id==='batchInput'){updateQuoteCount();$('quoteStatus').textContent=''}
+  workspaceChanged();
+}));
+
+// REST transport: uses the browser-safe Supabase public key + an authenticated user JWT.
+// No secret/service-role key, password storage, external scripts, or public table permissions.
+function jsonRead(storage,key){try{return JSON.parse(storage.getItem(key)||'null')}catch(_){return null}}
+function jsonWrite(storage,key,data){try{storage.setItem(key,JSON.stringify(data));return true}catch(_){return false}}
+function cloudStatus(message){$('cloudStatus').textContent=message}
+function cloudButtons(){
+  const connected=!!cloud.session;
+  $('cloudSignIn').disabled=connected||cloud.busy;
+  $('cloudSignOut').disabled=!connected||cloud.busy;
+  $('cloudSyncNow').disabled=!connected||cloud.busy||cloud.conflict;
+  $('cloudUseRemote').disabled=cloud.busy;
+  $('cloudUseLocal').disabled=cloud.busy;
+  $('cloudConflict').classList.toggle('hidden',!cloud.conflict);
+  $('cloudFields').classList.toggle('hidden',connected);
+  $('connectionBadge').textContent=cloud.conflict?'Sync paused':connected?'Cloud connected':'Local storage';
+}
+function configFromFields(){
+  const url=new URL($('cloudUrl').value.trim());
+  if(url.protocol!=='https:'||!/^[-a-z0-9]+\.supabase\.co$/i.test(url.hostname)||url.port||url.username||url.password||url.search||url.hash||(url.pathname!=='/'&&url.pathname!==''))throw Error('Enter the HTTPS project URL ending in .supabase.co.');
+  const key=$('cloudKey').value.trim();
+  let valid=key.startsWith('sb_publishable_');
+  if(!valid){
+    try{const payload=key.split('.')[1].replace(/-/g,'+').replace(/_/g,'/');valid=JSON.parse(atob(payload)).role==='anon'}catch(_){}
+  }
+  if(!valid)throw Error('Use a publishable key or legacy anon key, never a secret/service-role key.');
+  const email=$('cloudEmail').value.trim();
+  if(!email||!$('cloudPassword').value)throw Error('Enter the account email and password.');
+  return {url:url.origin,key,email};
+}
+async function cloudRequest(path,{method='GET',body,authenticated=true,prefer}={}){
+  const headers={apikey:cloud.config.key,'Content-Type':'application/json',Accept:'application/json'};
+  if(authenticated)headers.Authorization='Bearer '+cloud.session.access_token;
+  if(prefer)headers.Prefer=prefer;
+  const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),20000);
+  try{
+    const response=await fetch(cloud.config.url+path,{method,headers,body:body===undefined?undefined:JSON.stringify(body),signal:controller.signal});
+    const raw=await response.text();let value=null;
+    try{value=raw?JSON.parse(raw):null}catch(_){}
+    if(!response.ok){const error=Error(response.status===401?'Authentication expired or credentials are invalid.':response.status===404?'Supabase workspace table not found. Run supabase-setup.sql in your project.':response.status===403?'Access denied. Check the SQL setup and account.':response.status===409?'The cloud copy changed on another device.':response.status===400?'Supabase rejected the request. Check your configuration, account or SQL setup.':'Supabase request failed (HTTP '+response.status+').');error.status=response.status;throw error}
+    return value;
+  }finally{clearTimeout(timeout)}
+}
+function sessionFromResponse(value){
+  if(!value?.access_token||!value.refresh_token||!value.user?.id)throw Error('Sign-in failed. Check the account credentials.');
+  return {access_token:value.access_token,refresh_token:value.refresh_token,userId:value.user.id,
+    project:cloud.config.url,expiresAt:Date.now()+(Number(value.expires_in)||3600)*1000};
+}
+function saveCloudSession(){jsonWrite(sessionStorage,CLOUD_SESSION_KEY,cloud.session)}
+async function ensureSession(){
+  if(!cloud.session)throw Error('Sign in first.');
+  if(Date.now()<cloud.session.expiresAt-60000)return;
+  try{
+    const value=await cloudRequest('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:{refresh_token:cloud.session.refresh_token},authenticated:false});
+    cloud.session=sessionFromResponse(value);saveCloudSession();
+  }catch(e){
+    if(e.status===400||e.status===401){cloud.session=null;try{sessionStorage.removeItem(CLOUD_SESSION_KEY)}catch(_){};cloud.conflict=false;throw Error('Session expired. Sign in again to resume sync. Local data is safe.')}
+    throw e;
+  }
+}
+function canonical(value){
+  if(Array.isArray(value))return '['+value.map(canonical).join(',')+']';
+  if(value&&typeof value==='object')return '{'+Object.keys(value).sort().map(k=>JSON.stringify(k)+':'+canonical(value[k])).join(',')+'}';
+  return JSON.stringify(value);
+}
+function fingerprint(value){
+  // Two independent 32-bit fingerprints of a canonical snapshot. No secrets are included.
+  const s=canonical(value);let a=2166136261,b=0x9e3779b9;
+  for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=Math.imul(a^c,16777619);b=Math.imul(b^c,2246822519)}
+  return s.length+':'+(a>>>0).toString(16)+':'+(b>>>0).toString(16);
+}
+function ownerKey(){return cloud.config.url+'|'+cloud.session.userId}
+function syncMeta(){
+  const m=cloud.meta;
+  return m?.owner===ownerKey()?m:null;
+}
+function rememberSync(revision,hash){
+  cloud.meta={owner:ownerKey(),revision,hash};
+  jsonWrite(localStorage,CLOUD_META_KEY,cloud.meta);
+}
+function rowPath(select='revision,data'){
+  return '/rest/v1/cryptogram_workspaces?owner_id=eq.'+encodeURIComponent(cloud.session.userId)+'&select='+select;
+}
+async function readCloud(full=false){
+  const result=await cloudRequest(rowPath(full?'revision,data':'revision'));
+  if(!Array.isArray(result))throw Error('Unexpected cloud response.');
+  return result[0]||null;
+}
+async function writeCloud(snapshot,revision){
+  let value;
+  if(revision===null){
+    value=await cloudRequest('/rest/v1/cryptogram_workspaces?select=revision',{method:'POST',body:{owner_id:cloud.session.userId,data:snapshot,revision:1},prefer:'return=representation'});
+  }else{
+    value=await cloudRequest(rowPath('revision')+'&revision=eq.'+encodeURIComponent(revision),{
+      method:'PATCH',body:{data:snapshot,revision:Number(revision)+1},prefer:'return=representation'});
+  }
+  if(!Array.isArray(value)||!value[0]){const e=Error('Another device changed the cloud copy. Choose which copy to keep.');e.status=409;throw e}
+  rememberSync(value[0].revision,fingerprint(snapshot));
+}
+function pauseConflict(reason){
+  cloud.conflict=true;cloudStatus(reason||'Different local and cloud workspaces. Select the copy to keep.');cloudButtons();
+}
+function synced(message){cloud.conflict=false;cloudStatus((message||'Synced')+' · '+new Date().toLocaleTimeString());cloudButtons()}
+async function syncTick(){
+  if(!cloud.session||cloud.busy||cloud.conflict||cloud.applying)return;
+  cloud.busy=true;cloudButtons();
+  try{
+    await ensureSession();
+    const row=await readCloud(false);
+    let meta=syncMeta(),snapshot=captureWorkspace(),hash=fingerprint(snapshot);
+    if(!row){
+      if(meta){pauseConflict('The cloud workspace is missing. Keep This Device to recreate it, or disconnect.');return}
+      await writeCloud(snapshot,null);synced('Created cloud workspace');return;
+    }
+    if(meta&&String(meta.revision)===String(row.revision)){
+      if(hash!==meta.hash){await writeCloud(snapshot,row.revision);synced('Uploaded local changes')}
+      else synced('Up to date');
+      return;
+    }
+    const full=await readCloud(true);
+    if(!full){pauseConflict('Cloud copy was removed. Keep This Device to recreate it.');return}
+    const remote=validateWorkspace(full.data),remoteHash=fingerprint(remote);
+    // Re-capture after the network request: edits made while loading count as local changes.
+    snapshot=captureWorkspace();hash=fingerprint(snapshot);meta=syncMeta();
+    if(hash===remoteHash){rememberSync(full.revision,hash);synced('Up to date');return}
+    if(meta&&hash===meta.hash){
+      applyWorkspace(remote);rememberSync(full.revision,fingerprint(captureWorkspace()));synced('Downloaded changes');return;
+    }
+    pauseConflict(meta?'Both devices have changed since the last sync. Choose which copy to keep.':'A cloud workspace already exists. Choose Cloud Copy to load it, or This Device to replace it.');
+  }catch(e){
+    if(e.status===409)pauseConflict(e.message);
+    else cloudStatus('Sync waiting: '+(e.name==='AbortError'?'Request timed out.':e.message)+' Your local workspace stays available.');
+  }finally{cloud.busy=false;cloudButtons()}
+}
+function scheduleSync(){
+  clearTimeout(cloud.timer);
+  cloud.timer=setTimeout(syncTick,900);
+}
+async function resolveConflict(useRemote){
+  if(!cloud.session||cloud.busy)return;
+  if(!confirm(useRemote?'Replace the current local workspace with the cloud copy?':'Replace the cloud workspace with this device’s current copy?'))return;
+  cloud.busy=true;cloudButtons();
+  try{
+    await ensureSession();
+    const before=fingerprint(captureWorkspace());
+    const row=await readCloud(true);
+    if(useRemote){
+      if(!row)throw Error('No cloud copy exists. Choose Keep This Device to recreate it.');
+      if(before!==fingerprint(captureWorkspace()))throw Error('Local edits changed while loading. Try again.');
+      applyWorkspace(row.data);rememberSync(row.revision,fingerprint(captureWorkspace()));
+      synced('Loaded cloud workspace');
+    }else{
+      await writeCloud(captureWorkspace(),row?row.revision:null);synced('Uploaded this device’s workspace');
+    }
+  }catch(e){pauseConflict(e.message+' Local data was kept.')}
+  finally{cloud.busy=false;cloudButtons()}
+}
+async function signIn(){
+  if(cloud.busy||cloud.session)return;
+  cloud.busy=true;cloudButtons();cloudStatus('Connecting…');
+  try{
+    cloud.config=configFromFields();
+    const result=await cloudRequest('/auth/v1/token?grant_type=password',{method:'POST',authenticated:false,body:{email:cloud.config.email,password:$('cloudPassword').value}});
+    cloud.session=sessionFromResponse(result);cloud.meta=jsonRead(localStorage,CLOUD_META_KEY);
+    jsonWrite(localStorage,CLOUD_CONFIG_KEY,cloud.config);saveCloudSession();
+    $('cloudPassword').value='';cloud.conflict=false;
+    cloudStatus('Connected. Checking for an existing workspace…');
+  }catch(e){cloudStatus('Could not connect: '+e.message)}
+  finally{cloud.busy=false;cloudButtons()}
+  if(cloud.session)await syncTick();
+}
+function disconnect(){
+  if(cloud.busy)return;
+  cloud.session=null;cloud.conflict=false;clearTimeout(cloud.timer);
+  try{sessionStorage.removeItem(CLOUD_SESSION_KEY)}catch(_){}
+  $('cloudPassword').value='';cloudStatus('Disconnected. Your local workspace is unchanged.');cloudButtons();
+}
+function initCloud(){
+  const config=jsonRead(localStorage,CLOUD_CONFIG_KEY);
+  if(config){$('cloudUrl').value=config.url||'';$('cloudKey').value=config.key||'';$('cloudEmail').value=config.email||''}
+  const session=jsonRead(sessionStorage,CLOUD_SESSION_KEY);
+  if(config&&session?.project===config.url&&session.userId&&session.access_token&&session.refresh_token){cloud.config=config;cloud.session=session}
+  cloud.meta=jsonRead(localStorage,CLOUD_META_KEY);
+  workspaceReady=true;
+  persistWorkspace();
+  cloudButtons();
+  if(cloud.session)void syncTick();
+  cloud.poll=setInterval(()=>{if(document.visibilityState==='visible')void syncTick()},12000);
+  window.addEventListener('focus',()=>void syncTick());
+  window.addEventListener('online',()=>void syncTick());
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')void syncTick()});
+}
+$('cloudSignIn').addEventListener('click',signIn);
+$('cloudSyncNow').addEventListener('click',syncTick);
+$('cloudSignOut').addEventListener('click',disconnect);
+$('cloudUseRemote').addEventListener('click',()=>resolveConflict(true));
+$('cloudUseLocal').addEventListener('click',()=>resolveConflict(false));
+
+async function startApp() {
+  updatePageLayout();
+  void restoreInstalledFontList();
+  await loadSettings(true);
+  await document.fonts.ready;
+  const restored=restoreLocalWorkspace();
+  if(!restored)generateSingle();
+  updateQuoteCount();
+  initCloud();
+}
 startApp();
 </script>
 </body>
