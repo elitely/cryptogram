@@ -1,8 +1,19 @@
-# Cryptogram Puzzle Generator V16.0
+# Cryptogram Puzzle Generator V16.1
 
 **Based on Mamunur Rashid's V15 single-file application.**
 
-## What's new
+## V16.1 mobile playing update
+
+- **Play Mode** is the default view on phones and tablets (screen widths up to 1000px). The desktop default remains **Puzzle Pages**.
+- In Play Mode, one puzzle fills the available screen width. Words wrap naturally, including very long words, so there is no need to shrink an entire print sheet.
+- Choose **Medium**, **Large**, or **Extra large** in the Letter size selector. This setting affects the playing view only.
+- The optional on-screen keyboard lets you select a cipher-letter box and tap A–Z or Clear. Matching cipher letters update automatically. Choose Device keyboard to use your phone's normal keyboard or your PC keyboard.
+- The arrow buttons change puzzles rather than printed pages in Play Mode. Puzzle Pages and Solution Pages still display the paper layout and can be used for print/export.
+- When printing from Play Mode, the application generates original formatted puzzle pages instead of printing the playing interface. Current Page PNG exports the formatted page containing the selected puzzle.
+- The quote library, workspace backups, saved settings, guesses, and Supabase schema remain compatible with V16.0. Playing preferences are local to each browser.
+- To update an existing GitHub Pages deployment, replace only the repository's root index.html with the updated one from this ZIP. Commit the replacement and reload the existing published site after deployment. No new Supabase project or SQL changes are needed. Keep the same published URL to retain browser-local data; making a workspace backup beforehand is recommended.
+
+## V16.0 features retained
 
 - Import multiple quotations from UTF-8 TXT, CSV or TSV files, using **Load TXT / CSV**.
 - Choose whether to replace the current batch list or append another set of quotes.
@@ -136,7 +147,7 @@ Now both devices use the same account's workspace. Add or shuffle quotes, genera
 
 ## 5. Verification
 
-The JavaScript was syntax-checked. Automated logic tests exercised CSV quoting and embedded separators, quote round-tripping, original cipher generation, JSON save/restore, mocked authenticated Supabase requests, revision checks, concurrent editing, explicit conflict resolution, token refresh and disconnect. The hosted Supabase project, GitHub deployment, and real browser/mobile rendering could not be tested in the development environment; verify them after configuring your own project.
+V16.1 JavaScript was syntax-checked and simulated logic tests passed for mobile/desktop defaults, puzzle navigation, on-screen letter entry and clearing, synchronized repeated letters, device keyboard mode, adjustable size, preserved guesses, original print layout selection, and V16.0 workspace schema compatibility. The actual mobile rendering and live Supabase synchronization could not be exercised here. The V16.0 JavaScript was also syntax-checked. Automated logic tests exercised CSV quoting and embedded separators, quote round-tripping, original cipher generation, JSON save/restore, mocked authenticated Supabase requests, revision checks, concurrent editing, explicit conflict resolution, token refresh and disconnect. The hosted Supabase project, GitHub deployment, and real browser/mobile rendering could not be tested in the development environment; verify them after configuring your own project.
 
 ## Official documentation
 

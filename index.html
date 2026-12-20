@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cryptogram Puzzle Generator V16</title>
+<title>Cryptogram Puzzle Generator V16.1</title>
 <style>
 :root{--bg:#eef3f8;--panel:#fff;--ink:#172033;--muted:#667085;--line:#d7dee8;--accent:#315efb;--accent2:#2447c8;--shadow:0 10px 30px rgba(19,33,68,.08)}
 *{box-sizing:border-box} body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink)}
@@ -50,12 +50,56 @@ input[type=text],input[type=url],input[type=email],input[type=password],input[ty
 }
 @media print{.quick-nav{display:none!important}.print-page{zoom:1.2!important}}
 </style>
+<style>
+/* V16.1 Play Mode is a responsive screen layout, independent of printed pages. */
+.play-controls{display:flex;align-items:flex-end;gap:12px;padding:10px 14px;background:#f8fafc;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.play-control{flex:0 1 156px;min-width:110px}.play-control label{display:block;font-size:11px;font-weight:700;color:#475569;margin-bottom:4px}.play-control select{padding:8px 10px;font-size:16px}
+.play-progress{flex:1 1 110px;font-size:13px;font-weight:700;color:#475569;align-self:center;text-align:right}
+.preview-wrap.play-active{background:#f3f6fb;padding:12px;overflow:visible}
+.play-card{--cell:36px;--cipher-size:20px;--answer-size:21px;background:white;border:1px solid #d7dee8;border-radius:14px;width:100%;max-width:900px;padding:clamp(12px,2.5vw,24px);box-shadow:0 3px 14px rgba(19,33,68,.06);min-width:0}
+.play-card[data-size="compact"]{--cell:30px;--cipher-size:17px;--answer-size:18px}
+.play-card[data-size="extra"]{--cell:44px;--cipher-size:24px;--answer-size:25px}
+.play-card .puzzle-block{padding:0!important;border:none}
+.play-card .puzzle-meta{margin-bottom:18px;gap:8px;flex-wrap:wrap}
+.play-card .puzzle-id{font-size:22px}.play-card .puzzle-category{font-size:12px}
+.play-card .cryptogram{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 12px;font-size:var(--cipher-size)!important;line-height:1.2;word-spacing:normal}
+.play-card .word{display:inline-flex;flex-wrap:wrap;gap:3px;margin:0;max-width:100%;min-width:0;align-items:flex-end}
+.play-card .letter-cell{width:var(--cell);flex:0 0 var(--cell);padding:0;gap:5px;min-width:0;cursor:pointer;scroll-margin-top:80px;scroll-margin-bottom:180px}
+.play-card .cryptogram input.answer-input,.play-card .plain-char{width:100%;height:calc(var(--cell) + 4px);font-size:var(--answer-size);border:1px solid #94a3b8;border-bottom:2px solid #64748b;border-radius:6px;margin:0;padding:0;line-height:1;text-align:center;justify-content:center;align-items:center;caret-color:#315efb;background:#fff}
+.play-card .plain-char{background:#f1f5f9;border-color:#d6dde7;color:#334155}
+.play-card .cryptogram input.answer-input:focus,.play-card .cryptogram input.answer-input.play-selected{border-color:#315efb;background:#e0e7ff;box-shadow:0 0 0 2px #315efb;color:#172033}
+.play-card .cryptogram input.answer-input.play-match{background:#eef2ff;border-color:#8b9ef9}
+.play-card .cipher-char{font-size:var(--cipher-size);line-height:1.25;color:#334155}
+.play-card .punct{width:auto;font-size:var(--cipher-size);padding:0 1px;line-height:1.25;flex:none}
+.play-card .author,.play-card .hintline{font-size:14px;margin-top:14px;overflow-wrap:anywhere}
+.play-card .page-helper,.play-card .mapping{margin-top:18px;padding-top:8px}
+.play-card .page-helper-title{font-size:11px}
+.play-card .alphabet{grid-template-columns:repeat(auto-fit,minmax(25px,1fr));font-size:13px;gap:4px}
+.play-card .alpha-cell{padding:5px 0}
+.play-keypad{margin-top:16px;background:#f0f4fa;border:1px solid #d7dee8;padding:7px;border-radius:12px}
+.play-key-row{display:flex;justify-content:center;gap:4px;margin:4px 0}
+.play-key{flex:1 1 0;min-width:0;max-width:52px;border:1px solid #c1cbda;border-radius:6px;padding:0;height:42px;background:#fff;color:#162135;font-size:16px;font-weight:700;cursor:pointer;touch-action:manipulation}
+.play-key:active,.play-key:focus-visible{background:#dce5ff;border-color:#315efb;outline:2px solid #315efb}
+.play-key.clear-key{max-width:110px;flex:1.8;background:#e5ebf5}
+.play-empty{font-size:14px;color:#475569;padding:28px 10px;text-align:center}
+@media(max-width:1000px){
+  body.play-mode main{padding:6px;gap:10px}body.play-mode .workspace{order:0;overflow:visible}body.play-mode .sidebar{order:1}
+  body.play-mode .preview-wrap{padding:6px;overflow:visible}
+  .toolbar .tabs{width:100%;flex:1 1 100%}.toolbar .tab{min-width:0;font-size:12px;line-height:1.2;white-space:normal}
+  .play-controls{padding:8px;gap:8px}.play-control{flex:1 1 120px}.play-progress{text-align:left;flex:1 1 100%;font-size:12px;margin-top:0}
+  .play-card{padding:12px 10px;border-radius:10px}
+  .play-card .cryptogram{gap:12px 10px}
+  .play-keypad{position:sticky;bottom:0;z-index:5;box-shadow:0 -4px 14px rgba(19,33,68,.08);margin-left:-6px;margin-right:-6px;padding-bottom:calc(7px + env(safe-area-inset-bottom,0px))}
+  .play-key{height:40px;font-size:15px}
+}
+@media print{.play-controls,.play-keypad,.play-card{display:none!important}.preview-wrap.play-active{padding:0;background:white}.play-mode .workspace{overflow:visible}}
+</style>
 <style id="printPaper"></style>
 </head>
 <body>
 <div class="app">
-<header><div><h1>Cryptogram Puzzle Generator V16.0</h1><p>Created by Mamunur Rashid.</p></div><div class="badge" id="connectionBadge">Local storage</div></header>
-<nav class="quick-nav" aria-label="Quick navigation"><button class="btn" id="jumpQuotes">Quotes &amp; settings</button><button class="btn" id="jumpPreview">Preview</button><button class="btn" id="jumpSync">Data &amp; sync</button></nav>
+<header><div><h1>Cryptogram Puzzle Generator V16.1</h1><p>Created by Mamunur Rashid.</p></div><div class="badge" id="connectionBadge">Local storage</div></header>
+<nav class="quick-nav" aria-label="Quick navigation"><button class="btn" id="jumpQuotes">Quotes &amp; settings</button><button class="btn" id="jumpPreview">Play / Preview</button><button class="btn" id="jumpSync">Data &amp; sync</button></nav>
 <main>
 <aside class="sidebar" id="quotePanel">
 <div class="section"><h2>1. Batch Generator</h2>
@@ -160,7 +204,12 @@ input[type=text],input[type=url],input[type=email],input[type=password],input[ty
 </div>
 </aside>
 <section class="workspace" id="workspace">
-<div class="toolbar"><div class="tabs"><button class="tab active" data-tab="puzzle">Puzzle Pages</button><button class="tab" data-tab="solution">Solution Pages</button><button class="tab" data-tab="batch">Batch List</button></div><div class="page-nav"><button class="btn" id="prevBtn">◀</button><span class="status" id="pageStatus">Page 1 of 1</span><button class="btn" id="nextBtn">▶</button></div></div>
+<div class="toolbar"><div class="tabs"><button class="tab" data-tab="play">Play Mode</button><button class="tab active" data-tab="puzzle">Puzzle Pages</button><button class="tab" data-tab="solution">Solution Pages</button><button class="tab" data-tab="batch">Batch List</button></div><div class="page-nav"><button class="btn" id="prevBtn">◀</button><span class="status" id="pageStatus">Page 1 of 1</span><button class="btn" id="nextBtn">▶</button></div></div>
+<div class="play-controls hidden" id="playControls">
+  <div class="play-control"><label for="playSize">Letter size</label><select id="playSize"><option value="compact">Medium</option><option value="large" selected>Large</option><option value="extra">Extra large</option></select></div>
+  <div class="play-control"><label for="playKeyboard">Keyboard</label><select id="playKeyboard"><option value="onscreen">On-screen</option><option value="device">Device</option></select></div>
+  <div id="playProgress" class="play-progress" role="status" aria-live="polite"></div>
+</div>
 <div class="solve-tip" id="solveTip"><strong>Keyboard solving:</strong> Tap or click a blank and type A–Z. The next blank is selected automatically; Backspace or Delete clears a letter.</div>
 <div class="preview-wrap" id="previewWrap"><div class="pages" id="pages"></div></div>
 <div class="batch-list" id="batchList"><table class="batch-table"><thead><tr><th>#</th><th>Quote</th><th>Author</th><th>Category</th></tr></thead><tbody id="batchBody"></tbody></table></div>
@@ -170,7 +219,7 @@ input[type=text],input[type=url],input[type=email],input[type=password],input[ty
 <div class="measure-zone" id="measureZone"></div><div class="toast" id="toast"></div>
 <script>
 'use strict';
-const $=id=>document.getElementById(id); const state={items:[],tab:'puzzle',pageIndex:0,pages:[],customFontFace:null,customFontRecord:null};
+const $=id=>document.getElementById(id); const state={items:[],tab:window.matchMedia('(max-width:1000px)').matches?'play':'puzzle',pageIndex:0,playIndex:0,playCell:null,pages:[],customFontFace:null,customFontRecord:null};
 const SETTINGS_KEY='cryptogramGeneratorSettingsV2', FONT_DB='CryptogramGeneratorDB', FONT_STORE='assets', FONT_KEY='customFont', FONT_FALLBACK_KEY='cryptogramCustomFontBackup';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function toast(msg){const t=$('toast');t.textContent=msg;t.style.display='block';clearTimeout(t._timer);t._timer=setTimeout(()=>t.style.display='none',2200)}
@@ -336,14 +385,14 @@ function encrypt(text,enc){return text.replace(/[A-Z]/gi,c=>enc[c.toUpperCase()]
 function buildItem(data,cipher){return{...data,cipher:cipher||makeCipher($('avoidSelf').checked),revealed:[...selectReveals(data.quote,Number($('revealCount').value)||0)],guesses:{},created:new Date().toISOString()}}
 function currentInput(){return{quote:normalizeText($('quoteInput').value),sourceQuote:$('quoteInput').value.trim(),author:normalizeText($('authorInput').value),sourceAuthor:$('authorInput').value.trim(),category:normalizeText($('categoryInput').value),hint:$('hintInput').value.trim(),number:Math.max(1,Math.floor(Number($('puzzleNumber').value)||1))}}
 function showMobilePreview(){if(window.matchMedia&&window.matchMedia('(max-width:1000px)').matches)setTimeout(()=>$('workspace').scrollIntoView({block:'start',behavior:'smooth'}),40)}
-function generateSingle(){const d=currentInput();if(!d.quote)return toast('Enter a quotation first.');state.items=[buildItem(d)];state.pageIndex=0;activateTab('puzzle');if(workspaceReady)showMobilePreview();workspaceChanged();toast('Puzzle generated.')}
+function generateSingle(){const d=currentInput();if(!d.quote)return toast('Enter a quotation first.');state.items=[buildItem(d)];state.pageIndex=0;state.playIndex=0;activateTab(defaultPuzzleTab());if(workspaceReady)showMobilePreview();workspaceChanged();toast('Puzzle generated.')}
 function generateBatch(){
   let rows;
   try { rows=parseBatchText($('batchInput').value); } catch(e){return toast(e.message)}
   if(!rows.length)return toast('Add one or more batch lines first.');
   const start=Math.max(1,Math.floor(Number($('puzzleNumber').value)||1));
   state.items=rows.map((p,i)=>buildItem({quote:normalizeText(p[0]),sourceQuote:p[0],author:normalizeText(p[1]),sourceAuthor:p[1]||'',category:normalizeText(p[2]),hint:p[3]||'',number:start+i}));
-  state.pageIndex=0;activateTab('puzzle');showMobilePreview();workspaceChanged();toast(`${state.items.length} puzzles generated.`)
+  state.pageIndex=0;state.playIndex=0;activateTab(defaultPuzzleTab());showMobilePreview();workspaceChanged();toast(`${state.items.length} puzzles generated.`)
 }
 function renderWord(word,item,solution){let html='<span class="word">';for(const ch of word){if(/[A-Z]/i.test(ch)){const plain=ch.toUpperCase(),cipher=item.cipher.enc[plain],shown=solution||item.revealed.includes(plain),guess=!shown&&item.guesses?item.guesses[cipher]||'':'';const top=shown?`<span class="plain-char">${plain}</span>`:`<input class="answer-line answer-input" type="text" inputmode="text" maxlength="1" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="next" aria-label="Guess for cipher letter ${cipher}" data-puzzle-number="${item.number}" data-cipher="${cipher}" value="${esc(guess)}">`;html+=`<span class="letter-cell">${top}<span class="cipher-char">${cipher}</span></span>`}else html+=`<span class="punct">${esc(ch)}</span>`}return html+'</span>'}
 function renderCryptogram(text,item,solution){return text.split(/(\s+)/).map(part=>/^\s+$/.test(part)?' ':renderWord(part,item,solution)).join('')}
@@ -440,22 +489,114 @@ function paginate(solution, geometry = pageGeometry()) {
   savePage(current);
   return pages;
 }
+const PLAY_PREF_KEY='cryptogramPlayPreferencesV161';
+function defaultPuzzleTab(){return state.tab==='play'||window.matchMedia('(max-width:1000px)').matches?'play':'puzzle'}
+function restorePlayPreferences(){
+  $('playKeyboard').value=window.matchMedia('(max-width:1000px)').matches?'onscreen':'device';
+  try{const p=JSON.parse(localStorage.getItem(PLAY_PREF_KEY)||'null');if(p&&['compact','large','extra'].includes(p.size))$('playSize').value=p.size;if(p&&['onscreen','device'].includes(p.keyboard))$('playKeyboard').value=p.keyboard}catch(_){}
+}
+function savePlayPreferences(){try{localStorage.setItem(PLAY_PREF_KEY,JSON.stringify({size:$('playSize').value,keyboard:$('playKeyboard').value}))}catch(_){}}
+function currentPlayItem(){return state.items[state.playIndex]}
+function updatePlayProgress(){
+  if(state.tab!=='play')return;
+  const item=currentPlayItem();if(!item){$('playProgress').textContent='No puzzles';return}
+  const unique=[...new Set(item.quote.toUpperCase().match(/[A-Z]/g)||[])];
+  const filled=unique.filter(plain=>item.revealed.includes(plain)||item.guesses?.[item.cipher.enc[plain]]).length;
+  $('playProgress').textContent=isPuzzleSolved(item)?'✓ Puzzle solved!':`${filled} / ${unique.length} unique letters filled`;
+}
+function playKeyboardHTML(){
+  return '<div class="play-keypad" aria-label="On-screen keyboard">'+['QWERTYUIOP','ASDFGHJKL','ZXCVBNM'].map((row,i)=>
+    '<div class="play-key-row">'+[...row].map(c=>`<button class="play-key" type="button" data-key="${c}" aria-label="Enter ${c}">${c}</button>`).join('')+(i===2?'<button class="play-key clear-key" type="button" data-key="clear" aria-label="Clear selected letter">⌫ Clear</button>':'')+'</div>'
+  ).join('')+'</div>';
+}
+function renderPlay(){
+  const host=$('pages');state.playCell=null;
+  state.playIndex=Math.min(Math.max(0,state.playIndex),Math.max(0,state.items.length-1));
+  const item=currentPlayItem();
+  $('pageStatus').textContent=item?`Puzzle ${state.playIndex+1} of ${state.items.length}`:'No puzzles';
+  $('prevBtn').disabled=!item||state.playIndex<=0;$('nextBtn').disabled=!item||state.playIndex>=state.items.length-1;
+  const onscreen=$('playKeyboard').value==='onscreen';
+  $('solveTip').innerHTML=onscreen?'<strong>Play:</strong> Select an empty box, then tap a letter on the keyboard. Matching cipher letters fill together.':'<strong>Play:</strong> Tap a box and type a letter on your device keyboard.';
+  if(!item){host.innerHTML='<div class="play-empty">Generate or import a puzzle to start playing.</div>';updatePlayProgress();return}
+  // Same puzzle item, cipher and guess values as the print view; only the layout differs.
+  const helper=$('helperMode').value==='page'?helperHTML(item,false,'page'):'';
+  host.innerHTML=`<div class="play-card" data-size="${$('playSize').value}">${puzzleBlock(item,false,20)}${helper}${onscreen?playKeyboardHTML():''}</div>`;
+  if(onscreen)host.querySelectorAll('.answer-input').forEach(el=>{el.readOnly=true;el.inputMode='none'});
+  updatePlayProgress();
+}
+function selectPlayCell(cell){
+  if(state.tab!=='play'||!cell)return;
+  state.playCell=cell;
+  $('pages').querySelectorAll('.answer-input').forEach(el=>{el.classList.toggle('play-selected',el===cell);el.classList.toggle('play-match',el!==cell&&el.dataset.cipher===cell.dataset.cipher&&el.dataset.puzzleNumber===cell.dataset.puzzleNumber)});
+}
+function handlePlayKey(e){
+  const key=e.target.closest('.play-key');if(!key||state.tab!=='play')return;
+  const cells=[...$('pages').querySelectorAll('.answer-input')];
+  let cell=state.playCell&&state.playCell.isConnected?state.playCell:cells.find(el=>!el.value)||cells[0];
+  if(!cell)return;
+  cell.focus({preventScroll:true});selectPlayCell(cell);
+  if(key.dataset.key==='clear'){clearGuess(cell);return}
+  if(/^[A-Z]$/.test(key.dataset.key)&&setGuess(cell,key.dataset.key))focusNextEmptyCell(cell)
+}
+function navigatePreview(delta){
+  if(state.tab==='play'){
+    const next=state.playIndex+delta;if(next<0||next>=state.items.length)return;
+    state.playIndex=next;renderPlay();
+    if(window.matchMedia('(max-width:1000px)').matches)$('workspace').scrollIntoView({block:'start',behavior:'smooth'});
+  }else if(state.tab!=='batch'){
+    const next=state.pageIndex+delta;if(next<0||next>=state.pages.length)return;state.pageIndex=next;renderPages()
+  }
+}
+let printingScreen=null;
+function preparePrintablePages(){
+  if(printingScreen)return;
+  const physicalPages=paginate(state.tab==='solution');
+  printingScreen={previewDisplay:$('previewWrap').style.display,batchDisplay:$('batchList').style.display,playActive:$('previewWrap').classList.contains('play-active')};
+  $('previewWrap').style.display='block';$('previewWrap').classList.remove('play-active');$('batchList').style.display='none';
+  $('pages').innerHTML=physicalPages.map(page=>page.html).join('');
+}
+function restoreScreenView(){
+  if(!printingScreen)return;
+  $('previewWrap').style.display=printingScreen.previewDisplay;
+  $('previewWrap').classList.toggle('play-active',printingScreen.playActive);
+  $('batchList').style.display=printingScreen.batchDisplay;
+  printingScreen=null;render()
+}
+function printPrintablePages(){if(!state.items.length)return toast('Generate puzzles first.');preparePrintablePages();try{window.print()}finally{restoreScreenView()}}
+
 function renderPages(){const solution=state.tab==='solution';state.pages=paginate(solution);const host=$('pages');host.innerHTML=state.pages.map(p=>p.html).join('');const all=[...host.querySelectorAll('.print-page')];state.pageIndex=Math.max(0,Math.min(state.pageIndex,all.length-1));all.forEach((p,i)=>p.classList.toggle('hidden',i!==state.pageIndex));$('pageStatus').textContent=all.length ? `Page ${state.pageIndex+1} of ${all.length}${state.pages[state.pageIndex].oversize !== null ? ' • Content does not fit' : ''}` : 'No pages';$('prevBtn').disabled=state.pageIndex<=0;$('nextBtn').disabled=state.pageIndex>=all.length-1;$('solveTip').classList.toggle('hidden',solution);fitPreview()}
 function fitPreview(){const p=$('pages').querySelector('.print-page:not(.hidden)');if(!p)return;const wrap=$('previewWrap');const max=Math.max(0.1,Math.min(1,(wrap.clientWidth-24)/parseFloat(p.style.width)));p.style.zoom=max;p.style.transform='';p.style.marginBottom=''}
 function renderBatch(){const body=$('batchBody');body.innerHTML=state.items.map(it=>`<tr><td><span class="pill">${it.number}</span></td><td>${esc(it.quote)}</td><td>${esc(it.author)}</td><td>${esc(it.category)}</td></tr>`).join('')}
-function render(){updatePageLayout();if(state.tab==='batch')renderBatch();else renderPages()}
-function activateTab(tab){state.tab=tab;state.pageIndex=0;document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));$('previewWrap').style.display=tab==='batch'?'none':'block';$('batchList').style.display=tab==='batch'?'block':'none';$('solveTip').classList.toggle('hidden',tab!=='puzzle');render()}
+function render(){updatePageLayout();if(state.tab==='batch')renderBatch();else if(state.tab==='play')renderPlay();else renderPages()}
+function activateTab(tab){
+  state.tab=tab;state.pageIndex=0;
+  document.querySelectorAll('.tab').forEach(b=>{b.classList.toggle('active',b.dataset.tab===tab);b.setAttribute('aria-pressed',String(b.dataset.tab===tab))});
+  document.body.classList.toggle('play-mode',tab==='play');
+  $('previewWrap').classList.toggle('play-active',tab==='play');
+  $('playControls').classList.toggle('hidden',tab!=='play');
+  $('previewWrap').style.display=tab==='batch'?'none':'block';$('batchList').style.display=tab==='batch'?'block':'none';
+  $('solveTip').classList.toggle('hidden',tab!=='puzzle'&&tab!=='play');
+  $('pageStatus').parentElement.classList.toggle('hidden',tab==='batch');
+  if(tab==='puzzle')$('solveTip').innerHTML='<strong>Keyboard solving:</strong> Tap or click a blank and type A–Z. The next blank is selected automatically; Backspace or Delete clears a letter.';
+  render()
+}
 function puzzleItem(number){return state.items.find(item=>String(item.number)===String(number))}
 function guessCells(number,cipher){return [...$('pages').querySelectorAll(`.answer-input[data-puzzle-number="${number}"][data-cipher="${cipher}"]`)]}
-function pageGuessCells(cell){const page=cell.closest('.print-page');return page?[...page.querySelectorAll('.answer-input')]:[]}
+function pageGuessCells(cell){const page=cell.closest('.print-page,.play-card');return page?[...page.querySelectorAll('.answer-input')]:[]}
 function focusRelativeCell(cell,direction){const cells=pageGuessCells(cell),index=cells.indexOf(cell);if(index<0||!cells.length)return;const next=cells[index+direction];if(next)next.focus()}
-function focusNextEmptyCell(cell){const cells=pageGuessCells(cell),index=cells.indexOf(cell);if(index<0)return;const next=cells.slice(index+1).find(node=>!node.value);if(next)next.focus()}
-function setGuess(cell,letter){const number=cell.dataset.puzzleNumber,cipher=cell.dataset.cipher,item=puzzleItem(number);if(!item)return false;if(!item.guesses)item.guesses={};const plain=letter.toUpperCase();const lockedCipher=item.cipher.enc[plain];if(item.revealed.includes(plain)&&lockedCipher!==cipher){cell.value=item.guesses[cipher]||'';toast(`${plain} is already a revealed letter.`);return false}for(const [otherCipher,otherPlain] of Object.entries(item.guesses)){if(otherCipher!==cipher&&otherPlain===plain){delete item.guesses[otherCipher];guessCells(number,otherCipher).forEach(node=>node.value='')}}item.guesses[cipher]=plain;guessCells(number,cipher).forEach(node=>node.value=plain);if(isPuzzleSolved(item))toast(`Puzzle ${item.number} solved!`);workspaceChanged();return true}
-function clearGuess(cell){const number=cell.dataset.puzzleNumber,cipher=cell.dataset.cipher,item=puzzleItem(number);if(!item||!item.guesses)return;delete item.guesses[cipher];guessCells(number,cipher).forEach(node=>node.value='');workspaceChanged()}
+function focusNextEmptyCell(cell){const cells=pageGuessCells(cell),index=cells.indexOf(cell);if(index<0)return;const next=cells.slice(index+1).find(node=>!node.value)||(state.tab==='play'?cells.slice(0,index).find(node=>!node.value):null);if(next)next.focus()}
+function setGuess(cell,letter){const number=cell.dataset.puzzleNumber,cipher=cell.dataset.cipher,item=puzzleItem(number);if(!item)return false;if(!item.guesses)item.guesses={};const plain=letter.toUpperCase();const lockedCipher=item.cipher.enc[plain];if(item.revealed.includes(plain)&&lockedCipher!==cipher){cell.value=item.guesses[cipher]||'';toast(`${plain} is already a revealed letter.`);return false}for(const [otherCipher,otherPlain] of Object.entries(item.guesses)){if(otherCipher!==cipher&&otherPlain===plain){delete item.guesses[otherCipher];guessCells(number,otherCipher).forEach(node=>node.value='')}}item.guesses[cipher]=plain;guessCells(number,cipher).forEach(node=>node.value=plain);if(isPuzzleSolved(item))toast(`Puzzle ${item.number} solved!`);updatePlayProgress();workspaceChanged();return true}
+function clearGuess(cell){const number=cell.dataset.puzzleNumber,cipher=cell.dataset.cipher,item=puzzleItem(number);if(!item||!item.guesses)return;delete item.guesses[cipher];guessCells(number,cipher).forEach(node=>node.value='');updatePlayProgress();workspaceChanged()}
 function isPuzzleSolved(item){const letters=[...new Set((item.quote.toUpperCase().match(/[A-Z]/g)||[]))];return letters.every(plain=>item.revealed.includes(plain)||item.guesses[item.cipher.enc[plain]]===plain)}
 function handleGuessKey(e){const cell=e.target.closest('.answer-input');if(!cell)return;if(/^[a-zA-Z]$/.test(e.key)){e.preventDefault();if(setGuess(cell,e.key))focusNextEmptyCell(cell)}else if(e.key==='Backspace'||e.key==='Delete'){e.preventDefault();clearGuess(cell)}else if(e.key==='ArrowLeft'){e.preventDefault();focusRelativeCell(cell,-1)}else if(e.key==='ArrowRight'||e.key==='Enter'||e.key===' '){e.preventDefault();focusRelativeCell(cell,1)}}
 function handleGuessInput(e){const cell=e.target.closest('.answer-input');if(!cell)return;const match=String(cell.value||'').match(/[A-Z]/i);if(!match){clearGuess(cell);return}if(setGuess(cell,match[0]))focusNextEmptyCell(cell)}
-function handleGuessFocus(e){const cell=e.target.closest('.answer-input');if(!cell)return;setTimeout(()=>{try{cell.select();cell.scrollIntoView({block:'center',inline:'center',behavior:'smooth'})}catch(_){}},80)}
+function handleGuessFocus(e){const cell=e.target.closest('.answer-input');if(!cell)return;
+  if(state.tab==='play'){
+    selectPlayCell(cell);
+    if($('playKeyboard').value==='onscreen'){try{cell.scrollIntoView({block:'nearest',inline:'nearest'})}catch(_){};return}
+  }
+  setTimeout(()=>{if(document.activeElement!==cell)return;try{cell.select();cell.scrollIntoView({block:'center',inline:'center',behavior:'smooth'})}catch(_){}},80)
+}
 function handleGuessTap(e){const letterCell=e.target.closest('.letter-cell');if(!letterCell)return;const input=letterCell.querySelector('.answer-input');if(input&&e.target!==input)input.focus()}
 function download(name,type,data){const blob=data instanceof Blob ? data : new Blob([data],{type});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},100)}
 function exportTXT(){if(!state.items.length)return toast('Generate puzzles first.');const out=state.items.map(it=>`PUZZLE ${it.number}\n${encrypt(it.quote,it.cipher.enc)}\n${it.author?`Author: ${it.author}\n`:''}${it.category?`Category: ${it.category}\n`:''}\nSOLUTION\n${it.quote}`).join('\n\n==============================\n\n');download('cryptogram_puzzles.txt','text/plain',out)}
@@ -698,13 +839,13 @@ async function exportPNG(allPages) {
   installedFontMenu.disabled = true;
   locked.forEach(id => $(id).disabled = true);
   try {
-    const types = allPages ? ['puzzle', 'solution'] : [state.tab];
+    const types = allPages ? ['puzzle', 'solution'] : [state.tab==='play'?'puzzle':state.tab];
     const pageIndex = state.pageIndex;
     const groups = types.map(type => ({
       type,
       pages: paginate(type === 'solution', geometry)
         .map((page, index) => ({...page, number: index + 1}))
-        .filter((page, index) => allPages || index === pageIndex)
+        .filter((page, index) => allPages || (state.tab==='play'?page.items.includes(state.items[state.playIndex]?.number):index===pageIndex))
     }));
     const total = groups.reduce((count, group) => count + group.pages.length, 0);
     if (!total) throw new Error('Open a puzzle or solution page to export.');
@@ -777,17 +918,21 @@ async function clearSavedSettings(){localStorage.removeItem(SETTINGS_KEY);localS
 function autoSaveMaybe(){if($('autoSaveSettings').checked||cloud.session)saveSettings(true);workspaceChanged()}
 $('generateBtn').addEventListener('click',generateSingle);$('newCipherBtn').addEventListener('click',generateSingle);$('batchBtn').addEventListener('click',generateBatch);$('clearBatchBtn').addEventListener('click',()=>{if(($('batchInput').value.trim()||state.items.length)&&!confirm('Clear the quote list and generated puzzles?'))return;$('batchInput').value='';state.items=[];render();updateQuoteCount();$('quoteStatus').textContent='';workspaceChanged();toast('Batch cleared.')});
 $('difficulty').addEventListener('change',e=>{const n=e.target.value==='easy'?4:e.target.value==='medium'?2:e.target.value==='hard'?0:Number($('revealCount').value)||0;$('revealRange').value=n;$('revealCount').value=n});$('revealRange').addEventListener('input',e=>$('revealCount').value=e.target.value);$('revealCount').addEventListener('input',e=>$('revealRange').value=Math.max(0,Math.min(8,Number(e.target.value)||0)));
-document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>activateTab(b.dataset.tab)));$('prevBtn').addEventListener('click',()=>{if(state.pageIndex>0){state.pageIndex--;renderPages()}});$('nextBtn').addEventListener('click',()=>{if(state.pageIndex<state.pages.length-1){state.pageIndex++;renderPages()}});
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>activateTab(b.dataset.tab)));$('prevBtn').addEventListener('click',()=>navigatePreview(-1));$('nextBtn').addEventListener('click',()=>navigatePreview(1));
 $('pages').addEventListener('keydown',handleGuessKey);
 $('pages').addEventListener('input',handleGuessInput);
 $('pages').addEventListener('focusin',handleGuessFocus);
 $('pages').addEventListener('click',handleGuessTap);
+$('pages').addEventListener('pointerdown',e=>{if(e.target.closest('.play-key'))e.preventDefault()});
+$('pages').addEventListener('click',handlePlayKey);
+$('playSize').addEventListener('change',()=>{savePlayPreferences();const card=$('pages').querySelector('.play-card');if(card)card.dataset.size=$('playSize').value});
+$('playKeyboard').addEventListener('change',()=>{savePlayPreferences();if(state.tab==='play')renderPlay()});
 [...PAGE_FIELDS,'layoutMode','fontFamily','fontSize','puzzleGap','helperMode','showAuthorPuzzle','showCategory'].forEach(id=>$(id).addEventListener('input',()=>{state.pageIndex=0;render();autoSaveMaybe()}));
 ['difficulty','puzzleNumber','revealRange','revealCount','avoidSelf','uppercase','autoSaveSettings'].forEach(id=>$(id).addEventListener('change',autoSaveMaybe));
 installedFontButton.addEventListener('click', listInstalledFonts);
 installedFontMenu.addEventListener('change', useInstalledFont);
 $('customFontFile').addEventListener('change',handleCustomFontFile);$('saveSettingsBtn').addEventListener('click',()=>{saveSettings(false);workspaceChanged()});$('loadSettingsBtn').addEventListener('click',async()=>{await loadSettings(false);workspaceChanged()});$('exportSettingsBtn').addEventListener('click',exportSettingsFile);$('importSettingsBtn').addEventListener('click',()=>$('importSettingsFile').click());$('importSettingsFile').addEventListener('change',e=>importSettingsFile(e.target.files&&e.target.files[0]));$('clearSettingsBtn').addEventListener('click',clearSavedSettings);
-$('printBtn').addEventListener('click',()=>{const current=state.pageIndex;[...$('pages').children].forEach(p=>p.classList.remove('hidden'));window.print();state.pageIndex=current;renderPages()});$('pngBtn').addEventListener('click',()=>exportPNG(false));$('allPngBtn').addEventListener('click',()=>exportPNG(true));$('quotesBtn').addEventListener('click',exportQuotes);$('txtBtn').addEventListener('click',exportTXT);$('jsonBtn').addEventListener('click',exportJSON);window.addEventListener('resize',fitPreview);
+$('printBtn').addEventListener('click',printPrintablePages);window.addEventListener('beforeprint',preparePrintablePages);window.addEventListener('afterprint',restoreScreenView);$('pngBtn').addEventListener('click',()=>exportPNG(false));$('allPngBtn').addEventListener('click',()=>exportPNG(true));$('quotesBtn').addEventListener('click',exportQuotes);$('txtBtn').addEventListener('click',exportTXT);$('jsonBtn').addEventListener('click',exportJSON);window.addEventListener('resize',fitPreview);
 // V16: quote imports, local workspace, portable JSON, and optional Supabase sync.
 const WORKSPACE_KEY='cryptogramWorkspaceV16', CLOUD_CONFIG_KEY='cryptogramCloudConfigV16',
   CLOUD_SESSION_KEY='cryptogramCloudSessionV16', CLOUD_META_KEY='cryptogramCloudMetaV16';
@@ -898,7 +1043,7 @@ $('saveQuoteListBtn').addEventListener('click',()=>{
   }catch(e){toast(e.message)}
 });
 $('jumpQuotes').addEventListener('click',()=>$('quotePanel').scrollIntoView({behavior:'smooth'}));
-$('jumpPreview').addEventListener('click',()=>$('workspace').scrollIntoView({behavior:'smooth'}));
+$('jumpPreview').addEventListener('click',()=>{if(state.tab==='batch')activateTab(defaultPuzzleTab());$('workspace').scrollIntoView({behavior:'smooth'})});
 $('jumpSync').addEventListener('click',()=>$('dataPanel').scrollIntoView({behavior:'smooth'}));
 
 function captureWorkspace(){
@@ -1190,6 +1335,8 @@ $('cloudUseRemote').addEventListener('click',()=>resolveConflict(true));
 $('cloudUseLocal').addEventListener('click',()=>resolveConflict(false));
 
 async function startApp() {
+  restorePlayPreferences();
+  activateTab(state.tab);
   updatePageLayout();
   void restoreInstalledFontList();
   await loadSettings(true);
